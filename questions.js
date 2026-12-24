@@ -35,7 +35,7 @@ const examples=[
 const unsure='Not sure|নিশ্চিত নই', yes='Yes|হ্যাঁ', no='No|না'
 const labels=['Recent events|সাম্প্রতিক ঘটনা','Repeated questions|একই প্রশ্ন বারবার করা','Finding words|শব্দ মনে করা','Money and bills|টাকা ও বিল','Medicines|ওষুধ','Finding the way|পথ চেনা','Tasks at home|ঘরের কাজ','Decisions|সিদ্ধান্ত','Behaviour and interests|আচরণ ও আগ্রহ','Shared responsibilities|দায়িত্বের পরিবর্তন']
 const fields={
- concern:['Who has noticed a change?|পরিবর্তনটি কে লক্ষ করেছেন?', ['The person concerned|যাঁর বিষয়ে উদ্বেগ, তিনি নিজে','Someone close to them|তাঁর কাছের কেউ','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]],
+ concern:['Who raised the concern?|উদ্বেগের কথা কে জানিয়েছেন?', ['The person concerned|যাঁর বিষয়ে উদ্বেগ, তিনি নিজে','Someone close to them|তাঁর কাছের কেউ','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]],
  danger:['Any danger or recent safety incident?|এখন কোনো বিপদ বা সম্প্রতি কোনো ঝুঁকির ঘটনা ঘটেছে কি?', ['Immediate danger|এই মুহূর্তে বিপদ','Recent incident, safe now|সম্প্রতি ঘটেছে, এখন নিরাপদ','None known|এমন কোনো ঘটনা জানি না',unsure]],
  story:['Most recent example|সাম্প্রতিক উদাহরণ'],
  role:['Who helps now? Give only their role.|এখন কে সাহায্য করেন? শুধু সম্পর্ক লিখুন।'],

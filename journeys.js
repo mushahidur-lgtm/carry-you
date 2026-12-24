@@ -8,7 +8,10 @@ const suddenHelp='Sudden confusion, a rapid change, severe symptoms or an unexpe
 // Shown wherever someone might take the site for a medical opinion.
 const reminders=['Nothing here is a diagnosis. It cannot rule out dementia or any other condition.|এখানকার কিছুই রোগ নির্ণয় নয়। এটি দিয়ে ডিমেনশিয়া বা অন্য কোনো রোগ নেই বলা যায় না।','Symptoms that this site does not mention still matter.|এই সাইটে উল্লেখ নেই এমন লক্ষণও গুরুত্বপূর্ণ।','See a doctor if you are worried, if things get worse, or if what you see does not match the examples here.|চিন্তা হলে, অবস্থা খারাপ হলে বা এখানকার উদাহরণের সঙ্গে না মিললে ডাক্তার দেখান।','Do not delay an appointment to finish the questions or a checklist.|প্রশ্ন বা তালিকা শেষ করার জন্য ডাক্তার দেখাতে দেরি করবেন না।']
 // The emergency and advice numbers are national, so this never sits next to them as a limit.
-const scopeNote='Carry You is designed for people living in Dhaka city and the families who support them. A family member may be using it from elsewhere.|Carry You ঢাকা শহরে থাকা মানুষ ও তাঁদের পাশে থাকা পরিবারের জন্য তৈরি। পরিবারের কেউ অন্য জায়গা থেকেও এটি ব্যবহার করতে পারেন।'
+const scopeNote='Carry You is designed for people living in Dhaka city and the families and friends who support them. A family member may use this website from elsewhere, including another country.|Carry You ঢাকা শহরে থাকা মানুষ এবং তাঁদের পাশে থাকা পরিবার ও বন্ধুদের জন্য তৈরি। পরিবারের কেউ অন্য জায়গা বা অন্য দেশ থেকেও এই ওয়েবসাইট ব্যবহার করতে পারেন।'
+// The number follows the person who needs help, not the visitor. The short one sits beside every 999 button outside the emergency screens.
+const awayHelp='Use the emergency number for the place where the person needing help is. In Dhaka and the rest of Bangladesh, the national emergency number is 999. If you are outside Bangladesh, contact someone near the person now. Ask them to call 999 or take the person to the nearest hospital. Do not rely on calling 999 from another country, or on that country’s own emergency number, to get help in Dhaka.|যাঁর সাহায্য দরকার তিনি যেখানে আছেন, সেখানকার জরুরি নম্বরে কল করতে হয়। ঢাকাসহ সারা বাংলাদেশে জাতীয় জরুরি নম্বর ৯৯৯। আপনি বাংলাদেশের বাইরে থাকলে এখনই তাঁর কাছাকাছি আছেন এমন কারও সঙ্গে যোগাযোগ করুন। তাঁকে ৯৯৯ নম্বরে কল করতে বা অসুস্থ মানুষটিকে কাছের হাসপাতালে নিয়ে যেতে বলুন। ঢাকায় সাহায্য পেতে অন্য দেশ থেকে ৯৯৯ নম্বরে কল করা বা সেই দেশের জরুরি নম্বরের ওপর নির্ভর করবেন না।'
+const awayShort='Not with the person? Contact someone near them now and ask them to call 999.|আপনি তাঁর কাছে নেই? তাঁর কাছাকাছি আছেন এমন কাউকে এখনই ৯৯৯ নম্বরে কল করতে বলুন।'
 const remindersTitle='Please remember|মনে রাখবেন'
 // Each section may have text, list, talk (who says what), ticks with a heading before and a note, closing text (after), sudden (urgent notice) and links.
 const articles={
@@ -85,7 +88,7 @@ function articleBody(tx,key,o){
   return '<section>'+h2(x.title,x.id)+(x.text||[]).map(para).join('')+(x.list?ul(x.list):'')+
   (x.talk||[]).map(([who,line])=>'<blockquote><b>'+tx(who)+'</b> “'+tx(line)+'”</blockquote>').join('')+
   (x.before?'<h3>'+tx(x.before)+'</h3>':'')+(first?para(o.note):'')+(x.ticks?ticks(x.ticks):'')+(x.ticksNote?para(x.ticksNote):'')+(x===last&&o.print||'')+(x.after||[]).map(para).join('')+
-  (x.sudden?'<div class="notice"><p>'+tx(suddenHelp)+'</p><a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a></div>':'')+
+  (x.sudden?'<div class="notice"><p>'+tx(suddenHelp)+'</p><a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a><p>'+tx(awayShort)+'</p></div>':'')+
   (x.links?'<div class="more">'+x.links.map(o.link).join('')+'</div>':'')+'</section>'
  }).join('')
 }
@@ -115,4 +118,4 @@ function articlePage(){
  articleBody(t,page,{path:routeFor(page,bn),note:ticksNote,link:k=>btn(guides[k][0],k),print:btn('Print a blank checklist|খালি তালিকা ছাপান','articlePrint','primary')})+guideActions()
 }
 function articlePrintout(){return printBrand()+p(urgent)+articleBody(t,page,{paper:true})}
-if(typeof module!=='undefined')module.exports={scopeNote,journeyCards,articles,articleBody}
+if(typeof module!=='undefined')module.exports={scopeNote,awayHelp,awayShort,journeyCards,articles,articleBody}

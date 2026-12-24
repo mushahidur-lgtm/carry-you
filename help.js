@@ -67,7 +67,7 @@ function helpBody(tx,o){
  const jump=(id,s)=>'<a href="'+o.path+'#'+id+'" data-jump="'+id+'">'+tx(s)+'</a>'
  const tick=s=>o.paper?'□ '+tx(s):'<label><input type="checkbox" autocomplete="off"><span>'+tx(s)+'</span></label>'
  const who='<section>'+h2(whoTitle)+ul(whoList.map(([a,b])=>'<strong>'+tx(a)+'</strong>: '+tx(b)))+whoNotes.map(para).join('')+'</section>'
- return para(helpIntro)+'<div class="notice"><p>'+tx(helpNotUrgent)+'</p>'+(o.paper?'':'<a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a>')+'</div>'+
+ return para(helpIntro)+'<div class="notice"><p>'+tx(helpNotUrgent)+'</p>'+(o.paper?'':'<a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a>')+'<p>'+tx(o.away)+'</p></div>'+
  (o.paper?'':'<nav class="jumps" aria-label="'+tx('On this page|এই পাতায়')+'">'+jump('find',findTitle)+jump('checklist',checkTitle)+'</nav>')+who+
  '<section>'+h2(findTitle,'find')+ul(findList.map(tx))+(o.list.length?o.list.map(e=>listing(tx,e,o.today)).join(''):para(findEmpty))+'</section>'+
  '<section class="homeCheck">'+h2(checkTitle,'checklist')+(o.paper?'':para(ticksNote))+
@@ -80,16 +80,16 @@ function helpLead(){
 }
 function helpPage(){
  if(emergency||action()==='emergency')return emergencyView()
- return helpLead()+btn(helpReturn==='home'?'Home|শুরু':'Go back|ফিরে যান','helpBack','link')+title(helpName)+listenButton()+
- helpBody(t,{list:helpList(),today:dhakaToday(),path:routeFor('nurses',bn),care:btn(careName,'care'),print:btn('Print this page and checklist|এই পাতা ও তালিকা ছাপান','helpPrint','primary')+p('The printed boxes are blank.|ছাপানো ঘরগুলো ফাঁকা থাকবে।')})+guideActions()
+ return helpLead()+btn(helpReturn==='home'?'Home|শুরু':'Go back|ফিরে যান','helpBack','link')+title(helpName)+listenButton()+p(scopeNote)+
+ helpBody(t,{list:helpList(),today:dhakaToday(),path:routeFor('nurses',bn),away:awayShort,care:btn(careName,'care'),print:btn('Print this page and checklist|এই পাতা ও তালিকা ছাপান','helpPrint','primary')+p('The printed boxes are blank.|ছাপানো ঘরগুলো ফাঁকা থাকবে।')})+guideActions()
 }
 function helpPrintout(){
- return printBrand()+p(urgent)+(action()==='prompt'?p(promptHelp)+p(urgentWhere)+p(nearest)+p(helpLater):cautious()?p(cautionText()):'')+title(helpName)+helpBody(t,{list:helpList(),today:dhakaToday(),paper:true})
+ return printBrand()+p(urgent)+(action()==='prompt'?p(promptHelp)+p(urgentWhere)+p(nearest)+p(helpLater):cautious()?p(cautionText()):'')+title(helpName)+helpBody(t,{list:helpList(),today:dhakaToday(),away:awayShort,paper:true})
 }
 function helpSpeech(){
  const today=dhakaToday()
  const listed=helpList().flatMap(e=>[e.name,e.address||e.area,e.description,e.phone&&spokenDigits(e.phone),e.phoneConfirmed&&confirmedLine(e.phoneConfirmed),e.phoneConfirmed&&today>=staleFrom(e.phoneConfirmed)&&helpStale]).filter(Boolean)
- return sentences([...(action()==='prompt'?[promptHelp,spokenEmergency,urgentWhere,nearest,helpLater]:cautious()?[cautionText(),spokenEmergency]:[]),helpName,helpIntro,aloud(helpNotUrgent),
+ return sentences([...(action()==='prompt'?[promptHelp,spokenEmergency,urgentWhere,nearest,helpLater]:cautious()?[cautionText(),spokenEmergency]:[]),helpName,scopeNote,helpIntro,aloud(helpNotUrgent),
   whoTitle,...whoList.flat(),...whoNotes,findTitle,...findList,...(listed.length?listed:[findEmpty]),
   checkTitle,...checkGroups.flatMap(([name,list])=>[name,...list.map(aloud)])])
 }

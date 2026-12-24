@@ -15,8 +15,8 @@ function promptFor(k,other=family){
 }
 function tipFor(k){
  return examples[core.indexOf(k)]||({
- concern:assisted?'Ask permission first. Read the question and enter the person’s own answer. They can skip or stop at any time.|আগে অনুমতি নিন। প্রশ্ন পড়ে তাঁর নিজের উত্তর লিখুন। তিনি যেকোনো সময় বাদ দিতে বা থামতে পারেন।':family?'Where you can, talk with them about this first and share what you write. Put down only what you have seen. Please do not test, question or pressure them. Caring for someone does not mean you may share everything about them.|সম্ভব হলে আগে তাঁর সঙ্গে এ নিয়ে কথা বলুন এবং যা লিখছেন তাঁকে জানান। আপনি নিজে যা দেখেছেন শুধু তা লিখুন। তাঁকে পরীক্ষা, জেরা বা চাপ দেবেন না। যত্ন নেন বলেই তাঁর সব কথা অন্যকে জানানো যায় না।':'Think about what is usual for you.|আপনার স্বাভাবিক অভ্যাসের কথা ভাবুন।',
- danger:'For example, getting lost or leaving a cooker on.|যেমন পথ হারানো বা চুলা জ্বালিয়ে রাখা।',
+ story:assisted?'':family?'Where you can, talk with them about this first and share what you write. Put down only what you have seen. Please do not test, question or pressure them. Caring for someone does not mean you may share everything about them.|সম্ভব হলে আগে তাঁর সঙ্গে এ নিয়ে কথা বলুন এবং যা লিখছেন তাঁকে জানান। আপনি নিজে যা দেখেছেন শুধু তা লিখুন। তাঁকে পরীক্ষা, জেরা বা চাপ দেবেন না। যত্ন নেন বলেই তাঁর সব কথা অন্যকে জানানো যায় না।':'Think about what is usual for you.|আপনার স্বাভাবিক অভ্যাসের কথা ভাবুন।',
+ danger:assisted?'Ask permission first. Read each question and enter the person’s own answer. They can skip or stop at any time. Danger can mean getting lost or leaving a cooker on.|আগে অনুমতি নিন। প্রতিটি প্রশ্ন পড়ে তাঁর নিজের উত্তর লিখুন। তিনি যেকোনো সময় বাদ দিতে বা থামতে পারেন। পথ হারানো বা চুলা জ্বালিয়ে রাখা বিপদের উদাহরণ।':'For example, getting lost or leaving a cooker on.|যেমন পথ হারানো বা চুলা জ্বালিয়ে রাখা।',
  priority:'If you change this later, we will ask before removing linked example and timing details.|পরে বিষয় বদলালে সংশ্লিষ্ট উদাহরণ ও সময়ের তথ্য মোছার আগে জিজ্ঞেস করা হবে।',
  when:'An approximate time is fine.|আনুমানিক সময় দিলেই হবে।',
  view:'Share their words only with permission.|শুধু অনুমতি নিয়ে তাঁর কথা লিখুন।',
@@ -28,7 +28,7 @@ function choices(k){
  return (fields[k][1]||[]).map((label,i)=>[i,label])
 }
 const sentences=list=>list.map(t).map(s=>/[.?!।]$/.test(s)?s:s+(bn?'।':'.')).join(' ')
-const spokenEmergency='In Bangladesh call nine nine nine. Elsewhere call local emergency services.|বাংলাদেশে নয় নয় নয় নম্বরে কল করুন। অন্য দেশে স্থানীয় জরুরি নম্বরে কল করুন।'
+const spokenEmergency='In Bangladesh call nine nine nine. If you are not with the person, ask someone near them to call.|বাংলাদেশে নয় নয় নয় নম্বরে কল করুন। আপনি তাঁর কাছে না থাকলে কাছাকাছি আছেন এমন কাউকে কল করতে বলুন।'
 function speechText(){
  if(page==='care')return careSpeech()
  if(page==='nurses')return helpSpeech()
@@ -103,7 +103,7 @@ function questionView(){
  s+='</div>'+listenButton()+'</div>'
  if(action()==='prompt')s+=guidance()
  else if(step==='danger'&&answers.danger===3)s+=cautionBox()
- if(step==='concern')s+=notice()
+ if(n===0)s+=notice()
  s+='<h1 id="question">'+t(promptFor(step))+'</h1>'
  if(tip)s+=p(tip)
  if(opts.length)s+='<div role="group" aria-labelledby="question">'+opts.map(([v,label],j)=>btn(label,'pick'+j,'option').replace('<button','<button aria-pressed="'+(answers[step]===v)+'"')).join('')+'</div>'
@@ -112,12 +112,12 @@ function questionView(){
 }
 function worksheet(other){
  const sections=[
- ['Start here. These six are enough.|এখান থেকে শুরু করুন। এই ছয়টিই যথেষ্ট।',['concern','danger','story','onset','trend','impact']],
+ ['Start here. These five are enough.|এখান থেকে শুরু করুন। এই পাঁচটিই যথেষ্ট।',['danger','story','onset','trend','impact']],
  ['Everyday changes|দৈনন্দিন পরিবর্তন',core],
  ['If a responsibility changed hands|দায়িত্ব বদলে থাকলে',['task','role','why']],
  ['One change to discuss, if any|আলোচনার জন্য একটি পরিবর্তন থাকলে',['priority','before','when','frequency']],
- ['Other information|অন্যান্য তথ্য',['context',...(other?['view','agree']:[]),'ask']]]
- let s='<article class="worksheet">'+printBrand()+''+title(other?'Family questionnaire|পরিবারের প্রশ্নপত্র':'Personal questionnaire|নিজের প্রশ্নপত্র')+p('Date __________   Tick one option or write an answer. Skip any question. A helper may write your answers with permission. Keep this sheet private. This cannot diagnose dementia.|তারিখ __________   একটি ঘরে টিক দিন বা উত্তর লিখুন। যেকোনো প্রশ্ন বাদ দিতে পারেন। অনুমতি নিয়ে কেউ উত্তর লিখে দিতে পারেন। কাগজটি গোপন রাখুন। এটি দিয়ে ডিমেনশিয়া নির্ণয় করা যায় না।')+p(urgent)+p('Bangladesh 999 · Elsewhere call local emergency services. If in immediate danger, stop and get help now.|বাংলাদেশ ৯৯৯ · অন্য দেশে স্থানীয় জরুরি নম্বরে কল করুন। তাৎক্ষণিক বিপদে থামুন ও এখনই সাহায্য নিন।')
+ ['Other information|অন্যান্য তথ্য',['context','concern',...(other?['view','agree']:[]),'ask']]]
+ let s='<article class="worksheet">'+printBrand()+''+title(other?'Family questionnaire|পরিবারের প্রশ্নপত্র':'Personal questionnaire|নিজের প্রশ্নপত্র')+p('Date __________   Tick one option or write an answer. Skip any question. A helper may write your answers with permission. Keep this sheet private. This cannot diagnose dementia.|তারিখ __________   একটি ঘরে টিক দিন বা উত্তর লিখুন। যেকোনো প্রশ্ন বাদ দিতে পারেন। অনুমতি নিয়ে কেউ উত্তর লিখে দিতে পারেন। কাগজটি গোপন রাখুন। এটি দিয়ে ডিমেনশিয়া নির্ণয় করা যায় না।')+p(urgent)+p('Bangladesh 999 · If you are not with the person, ask someone near them to call. If in immediate danger, stop and get help now.|বাংলাদেশ ৯৯৯ · আপনি তাঁর কাছে না থাকলে কাছাকাছি আছেন এমন কাউকে কল করতে বলুন। তাৎক্ষণিক বিপদে থামুন ও এখনই সাহায্য নিন।')
  let n=0
  for(const [name,keys] of sections){
   s+='<h2>'+t(name)+'</h2>'

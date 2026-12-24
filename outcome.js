@@ -8,6 +8,8 @@ const areas=[
  ['other','Behaviour and interests|আচরণ ও আগ্রহ',['q8']]
 ]
 const unreported='Unanswered|উত্তর দেওয়া হয়নি'
+// Skipped and never answered both mean unknown. Only the label differs, never the routing.
+const blank=k=>skipped[k]?'Unanswered (skipped)|উত্তর দেওয়া হয়নি (বাদ দেওয়া হয়েছে)':unreported
 function observation([symbol,name,keys]){
  const positive=keys.filter(changed)
  const unanswered=keys.filter(k=>answers[k]===undefined)
@@ -28,7 +30,7 @@ function observation([symbol,name,keys]){
  }else if(keys.every(k=>answers[k]===(k==='q9'?3:4))){
   status=keys.length===1?fields[keys[0]][1][4]:'Not applicable|প্রযোজ্য নয়';tone='unknown'
  }
- const detail=keys.map(k=>t(fields[k][0])+' · '+(value(k)||t(unreported)))
+ const detail=keys.map(k=>t(fields[k][0])+' · '+(value(k)||t(blank(k))))
  if(daily&&value('impact'))detail.unshift(value('impact'))
  if(daily&&value('why'))detail.push(t('Reason for handover|দায়িত্ব বদলের কারণ')+' · '+value('why'))
  return {symbol,name:t(name),status:t(status),tone,detail,positive}
@@ -36,7 +38,7 @@ function observation([symbol,name,keys]){
 function trendRow(){
  return {symbol:'clock',name:t('Progression|পরিবর্তনের ধারা'),status:value('trend')||t(unreported),
  tone:answers.trend===undefined||answers.trend===5?'unknown':'plain',
- detail:['onset','when','frequency','trend'].map(k=>t(fields[k][0])+' · '+(value(k)||t(unreported)))}
+ detail:['onset','when','frequency','trend'].map(k=>t(fields[k][0])+' · '+(value(k)||t(blank(k))))}
 }
 function areaView(r){
  return '<details class="area '+r.tone+'"><summary><span>'+icon(r.symbol)+r.name+'</span><b>'+r.status+'</b></summary><ul>'+r.detail.map(v=>'<li>'+v+'</li>').join('')+'</ul></details>'
@@ -95,7 +97,7 @@ function outcomes(){
  s+='<p class="lead">'+resultLead(rows)+'</p>'
  if(route==='visit'||route==='learn'&&!cautious())s+='<section class="next"><h2>'+t('Your next step|পরবর্তী পদক্ষেপ')+'</h2>'+next+'</section>'
  if(page==='preview')s+=btn('Return to questions|প্রশ্নে ফিরুন','questions','primary')
- s+='<h2>'+t('What you told us|আপনি যা জানিয়েছেন')+'</h2><ul>'+sections().intro.map(k=>'<li>'+fieldName(k)+' · <b>'+(esc(value(k))||t(unreported))+'</b></li>').join('')+'</ul>'
+ s+='<h2>'+t('What you told us|আপনি যা জানিয়েছেন')+'</h2><ul>'+['concern',...sections().intro].map(k=>'<li>'+fieldName(k)+' · <b>'+(esc(value(k))||t(blank(k)))+'</b></li>').join('')+'</ul>'
  if(unanswered())s+=btn('Tell us more (optional)|আরও জানান (ঐচ্ছিক)','more','link')
  s+=btn('Edit answers & prepare PDF|উত্তর বদলান ও পিডিএফ তৈরি করুন','notes','link')
  if(core.some(has)){

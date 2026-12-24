@@ -180,10 +180,9 @@ output{overflow-wrap:anywhere}
 .hero .row{flex-wrap:wrap}
 @media(max-width:480px){.hero .row button{justify-content:center;flex:1 1 100%}.forms{gap:0}.tile,.intro,.panel{min-width:0;overflow-wrap:anywhere}}
 @media screen{button,summary,.prefs button{min-height:48px;min-width:48px}}
-.careLink,.countries,.pilot .row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.careLink,.pilot .row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .careLink{margin:20px 0;color:var(--quiet);font-size:1rem}
 .careLink button,.call{background:var(--accent);color:white;border-radius:14px;padding:12px 20px;font-weight:bold;text-decoration:none}
-.countries button[aria-pressed=true]{background:var(--ink);color:white}
 .services,.pilot[open]{padding:clamp(14px,3vw,25px);border-radius:20px;background:#fff1f2;margin:16px 0}
 .services h2{margin:0}
 .services h3{margin:22px 0 6px}
@@ -191,9 +190,8 @@ output{overflow-wrap:anywhere}
 .pilot .row button{min-width:120px}
 .pilot[open] summary:after{content:""}
 .contrast .services,.contrast .pilot[open]{background:black;color:white;border:2px solid}
-.contrast .countries button[aria-pressed=true]{outline:3px solid gold}
 .care a,.care button,.pilot button{max-width:100%;overflow-wrap:anywhere}
-@media(max-width:480px){.countries button,.pilot .row button{width:100%;margin:0}.careLink{gap:4px}.careLink button{width:100%;justify-content:center}}
+@media(max-width:480px){.pilot .row button{width:100%;margin:0}.careLink{gap:4px}.careLink button{width:100%;justify-content:center}}
 @media print{.handout li{min-height:48pt;border-bottom:1px solid #888;break-inside:avoid}}
 .dashboard{padding:48px 0}
 .dashboard table{border-collapse:collapse;font-size:1rem;width:100%;white-space:nowrap}
@@ -265,7 +263,7 @@ output{overflow-wrap:anywhere}
 .ticks label{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:10px 0;min-height:48px;cursor:pointer}
 .ticks input{flex:none;margin:2px 0 0}
 .ticks li>p{margin:0 0 8px 37px}
-@media print{.listing,.ticks li{break-inside:avoid}#paper .homeCheck{break-before:page}#paper .ticks li>p{margin-left:20pt}}
+@media print{.listing,.ticks li{break-inside:avoid}#paper h2,#paper h3{break-after:avoid}#paper .homeCheck{break-before:page}#paper .ticks li>p{margin-left:20pt}}
 /* A Guide to Visiting a Doctor */
 .care h2:focus{outline:0}
 .care h2{margin-top:32px}

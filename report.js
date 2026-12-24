@@ -3,8 +3,8 @@ function resetReport(){assessmentDate=null;reportLanguage='';reportGeneration++}
 function allowed(k){
  return !hidden[k]&&!(k==='priority'&&hidden[answers.priority])
 }
-// Unanswered items are left out, except danger. A doctor should see that it was skipped.
-const noted=k=>value(k)||(k==='danger'&&answers.danger===undefined?t(unreported):'')
+// Unanswered items are left out, except the short questions. A doctor should see which of those were skipped.
+const noted=k=>value(k)||(sections().intro.includes(k)?t(blank(k)):'')
 function syncPriority(){
  const input=m.querySelector('[data-id="priority"]')
  if(!input||!answers.priority)return
@@ -34,8 +34,9 @@ function reportData(){
  function entry(k){
   const free=!fields[k][1]&&k!=='priority'
   const label=k==='role'?'Support provided by|সহায়তাকারী':k==='story'?'Reported example|জানানো উদাহরণ':k==='view'?'Person’s account as relayed|অন্যের ভাষায় ব্যক্তির বক্তব্য':fields[k][0]
+  if(!has(k))return langs.map(i=>label.split('|')[i]+' · '+blank(k).split('|')[i]).join('  /  ')
   if(free)return pair(label)+' · '+value(k)
-  const choice=k==='priority'?(answers.priority==='another'?'Something else|অন্য কিছু':fields[answers.priority][0]):fields[k][1][answers[k]]||unreported
+  const choice=k==='priority'?(answers.priority==='another'?'Something else|অন্য কিছু':fields[answers.priority][0]):fields[k][1][answers[k]]
   if(k==='concern'&&answers[k]<2)return pair(label)+' · '+pair(answers[k]===0?'Person concerned|সংশ্লিষ্ট ব্যক্তি':'Someone close|কাছের মানুষ')
   return langs.map(i=>label.split('|')[i]+' · '+choice.split('|')[i]).join('  /  ')
  }

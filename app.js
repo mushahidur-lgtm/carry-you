@@ -8,7 +8,7 @@ function masthead(){
  return '<div class="identity" lang="en">'+logo+'<i>'+tagline+'</i></div>'
 }
 const $=s=>document.querySelector(s), m=$('main'), t=s=>s.split('|')[bn]||s.split('|')[0],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let bn=Number(parts[1]==='bn'),page=Object.hasOwn(guides,parts[2])?parts[2]:'home',prev='home',family=false,answers={},hidden={},step='concern',emergency=false,editing=false,active=false
+let bn=Number(parts[1]==='bn'),page=Object.hasOwn(guides,parts[2])?parts[2]:'home',prev='home',family=false,answers={},hidden={},skipped={},step='danger',emergency=false,editing=false,active=false
 const topics=[
 ['Recent memory|সাম্প্রতিক স্মৃতি','Forgetting a name and recalling it later|নাম ভুলে গেলেও পরে মনে পড়া','Repeatedly forgetting a recent conversation or asking the same question|সাম্প্রতিক কথা বারবার ভুলে যাওয়া বা একই প্রশ্ন বারবার করা'],
 ['Familiar activities|পরিচিত কাজ','Taking longer with a new phone|নতুন ফোন ব্যবহার শিখতে সময় লাগা','Struggling to follow a recipe or use an appliance that was once familiar|পরিচিত রান্নার ধাপ বা যন্ত্রের ব্যবহার ভুলে যাওয়া'],
@@ -40,13 +40,13 @@ const icons={
 }
 function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+icons[k]+'"/></svg>'}
 function clear(){
- abroad=false;careReturn=helpReturn="home";completed=false;assisted=false;resetReport();admitted=dangerSettled=false;suddenChecked=false;pending=snap=null;journey++;answers={};hidden={};step='concern';active=family=emergency=editing=false
+ careReturn=helpReturn="home";completed=false;assisted=false;resetReport();admitted=dangerSettled=false;suddenChecked=false;pending=snap=null;journey++;answers={};hidden={};skipped={};step='danger';active=family=emergency=editing=false
  page=prev='home';$('#paper').replaceChildren()
 }
 const overview=()=>btn('View summary so far|এ পর্যন্ত সারাংশ দেখুন','preview','link')
 const notice=()=>'<div class="notice">'+t('You can arrange a visit now. All questions are optional.|এখনই চিকিৎসকের সঙ্গে দেখা করতে পারেন। সব প্রশ্ন ঐচ্ছিক।')+'</div>'
 const dangerLink=()=>'<a class=urgent href="tel:999">'+t('Bangladesh · Call 999|বাংলাদেশ · ৯৯৯ কল করুন')+'</a>'
-const alertText=()=>p(urgent)+dangerLink()+p('Elsewhere call local emergency services. If you cannot call, ask someone nearby to call now. Do not wait for this guide.|অন্য দেশে স্থানীয় জরুরি নম্বরে কল করুন। নিজে না পারলে পাশের কাউকে এখনই কল করতে বলুন। অপেক্ষা করবেন না।')
+const alertText=()=>p(urgent)+dangerLink()+p('If you cannot call, ask someone nearby to call now. Do not wait for this guide.|নিজে না পারলে পাশের কাউকে এখনই কল করতে বলুন। অপেক্ষা করবেন না।')+p(awayHelp)
 function emergencyView(){
  const checking=['gate','recheck'].includes(page)
  return title(checking?'Any immediate danger or sudden warning signs?|এখন কোনো বিপদ বা হঠাৎ কোনো লক্ষণ দেখা দিয়েছে কি?':'Get emergency help now|এখনই জরুরি সাহায্য নিন')+listenButton()+alertText()+(checking?p(guides.home[1])+p("Ask permission when helping. Nobody monitors your answers.|সহায়তার আগে অনুমতি নিন। কেউ আপনার উত্তর পর্যবেক্ষণ করছেন না।"):"")+
@@ -72,9 +72,9 @@ const changeSkipped='You have not answered how the change began or how it is cha
 // Skipped timing never reads as "gradual" or "stable". Urgent advice, when shown, already covers it.
 const skippedNote=()=>action()!=='prompt'&&(!has('onset')||!has('trend'))?'<p class="notice">'+t(changeSkipped)+'</p>':''
 const cautionText=()=>answers.danger===undefined?dangerSkipped:cautionHelp
-function cautionBox(link=true){
+function cautionBox(){
  const skipped=answers.danger===undefined
- return '<div class="takeCare" role="note"><strong>'+fieldName('danger')+' · '+(skipped?t(unreported):value('danger'))+'</strong><p>'+t(cautionText())+'</p>'+(link?dangerLink():'')+(skipped?btn('Answer this question|এই প্রশ্নের উত্তর দিন','askDanger'):'')+'</div>'
+ return '<div class="takeCare" role="note"><strong>'+fieldName('danger')+' · '+(skipped?t(blank('danger')):value('danger'))+'</strong><p>'+t(cautionText())+'</p>'+dangerLink()+p(awayShort)+(skipped?btn('Answer this question|এই প্রশ্নের উত্তর দিন','askDanger'):'')+'</div>'
 }
 function unsureView(){
  return btn('Back|পেছনে','dangerBack','link')+title(unsureTitle)+listenButton()+alertText()+p(unsureExamples)+
@@ -101,18 +101,19 @@ function follow(){
  return concerned()||answers.concern===4||core.some(k=>answers[k]===(k==='q9'?2:3))
 }
 // How the change began, its direction and the help needed are asked early, because action() uses them. PENDING CLINICAL APPROVAL.
+// Who is concerned was already chosen at the start, so it is an optional question, for corrections.
 // Only an explicit "No current concern" puts them off. A skipped question never does.
 const course=['onset','trend','impact']
 function sections(){
  const later=answers.concern===3&&!answers.story?.trim()&&answers.danger!==1
- const list={intro:['concern','danger','story',...(later?[]:course)]}
+ const list={intro:['danger','story',...(later?[]:course)]}
  for(const k of core)list[k]=[k]
  if(answers.q9===0)list.help=['role','task','why']
  if(follow()||['priority',...details,...(later?course:[])].some(has)){
  list.example=['priority','before']
  list.timing=[...(later?course:[]),'when','frequency']
  }
- list.context=['context',...(family?['view','agree']:[]),'ask']
+ list.context=['context','concern',...(family?['view','agree']:[]),'ask']
  return list
 }
 const has=k=>answers[k]!==undefined&&String(answers[k]).trim()!==''
@@ -128,11 +129,12 @@ function linked(k,v){
  return gone
 }
 function applyChange(k,v){
- for(const x of linked(k,v)){delete answers[x];delete hidden[x]}
+ for(const x of linked(k,v)){delete answers[x];delete hidden[x];delete skipped[x]}
+ delete skipped[k]
  if(v===undefined){delete answers[k];delete hidden[k]}
  else{
   // Hiding "Unanswered" must not hide the answer given later.
-  if(k==='danger'&&answers.danger===undefined)delete hidden.danger
+  if(answers[k]===undefined)delete hidden[k]
   answers[k]=v
  }
 }
@@ -151,7 +153,7 @@ function confirmView(){
  '<div id="lost"><p>'+old+' → <b>'+next+'</b></p><p>'+t('These linked answers will be removed:|এই সংশ্লিষ্ট উত্তরগুলো মুছে যাবে:')+'</p><ul>'+lost.map(x=>'<li>'+item(x)+'</li>').join('')+'</ul></div>'+
  row(btn('Keep my original answer|আগের উত্তর রাখুন','keep','primary'),btn('Change and remove|বদলান ও মুছুন','replace'))+'</section>'
 }
-const snapshot=from=>({answers:{...answers},hidden:{...hidden},reportLanguage,dangerSettled,suddenChecked,from})
+const snapshot=from=>({answers:{...answers},hidden:{...hidden},skipped:{...skipped},reportLanguage,dangerSettled,suddenChecked,from})
 function startEdit(k){
  snap=snapshot(page)
  step=k;editing=true;page='questions'
@@ -159,7 +161,7 @@ function startEdit(k){
 function endEdit(){editing=false;snap=null}
 function cancelEdit(){
  const from=snap.from
- answers={...snap.answers};hidden={...snap.hidden};reportLanguage=snap.reportLanguage;dangerSettled=snap.dangerSettled;suddenChecked=snap.suddenChecked
+ answers={...snap.answers};hidden={...snap.hidden};skipped={...snap.skipped};reportLanguage=snap.reportLanguage;dangerSettled=snap.dangerSettled;suddenChecked=snap.suddenChecked
  endEdit();page=from
 }
 const say=s=>{$('#live').textContent=t(s)}
@@ -170,7 +172,7 @@ function value(k){
 }
 const promptHelp='Seek urgent medical advice about this change or safety concern. For immediate danger, sudden confusion or stroke signs, get emergency help now.|এই পরিবর্তন বা ঝুঁকির জন্য জরুরি চিকিৎসা পরামর্শ নিন। তাৎক্ষণিক বিপদ, হঠাৎ বিভ্রান্তি বা স্ট্রোকের লক্ষণে এখনই জরুরি সাহায্য নিন।'
 function guidance(){
- if(action()==='prompt')return '<div class=warning role=alert>'+t(promptHelp)+' '+dangerLink()+'</div>'
+ if(action()==='prompt')return '<div class=warning role=alert>'+t(promptHelp)+' '+dangerLink()+p(awayShort)+'</div>'
  return notice()
 }
 function fieldName(k){
@@ -186,7 +188,7 @@ function summary(){
  s+=outcome==='prompt'?guidance():(cautious()?cautionBox():'')+skippedNote()+(outcome==='visit'?p('Arrange a visit with a primary care doctor to discuss the change, even if daily tasks are still manageable.|দৈনন্দিন কাজ করতে পারলেও পরিবর্তন নিয়ে একজন সাধারণ চিকিৎসকের সঙ্গে দেখা করুন।'):cautious()?'':p('These answers cannot rule out a problem. If you or someone close to you has concerns, arrange a medical visit.|এই উত্তর থেকে সমস্যা নেই বলা যায় না। আপনি বা কাছের কেউ চিন্তিত হলে চিকিৎসকের সঙ্গে দেখা করুন।'))
  s+=p('These are observations only. If changes persist or worsen after a previous visit, arrange follow-up.|এগুলো শুধু পর্যবেক্ষণ। আগের সাক্ষাতের পরও সমস্যা থাকলে বা বাড়লে আবার চিকিৎসকের কাছে যান।')
  s+=reportControls()
- s+='<h2>'+who()+'</h2>'+p('Choose what to include in the PDF and printout. Unanswered items are omitted, except the question about danger.|পিডিএফ ও প্রিন্টে কোন তথ্য রাখবেন বেছে নিন। উত্তর না দেওয়া তথ্য বাদ যাবে, তবে বিপদের প্রশ্নটি থাকবে।')
+ s+='<h2>'+who()+'</h2>'+p('Choose what to include in the PDF and printout. Unanswered items are omitted, except the short questions.|পিডিএফ ও প্রিন্টে কোন তথ্য রাখবেন বেছে নিন। উত্তর না দেওয়া তথ্য বাদ যাবে, তবে ছোট প্রশ্নগুলো থাকবে।')
  for(const [group,keys] of Object.entries(sections())){
   const names={intro:'Main points|মূল বিষয়',help:'Responsibilities|দায়িত্ব',example:'Example|উদাহরণ',timing:'Timing|সময়',context:'Other information|অন্যান্য তথ্য'}
   if(group==='q0')s+='<h3>'+t('Everyday changes|দৈনন্দিন পরিবর্তন')+'</h3>'
@@ -194,7 +196,7 @@ function summary(){
   if(names[group])s+='<strong>'+t(names[group])+'</strong>'
   for(const k of keys){
    if(noted(k))s+='<label class=note><input type=checkbox data-id="'+k+'" '+(hidden[k]?'':'checked')+'> '+fieldName(k)+'<span>'+esc(noted(k))+'</span></label>'
-   else s+='<span>'+fieldName(k)+' · '+t('Unanswered|উত্তর দেওয়া হয়নি')+'</span>'
+   else s+='<span>'+fieldName(k)+' · '+t(blank(k))+'</span>'
    s+=btn('Edit|সম্পাদনা','edit-'+k,'link').replace('<button','<button aria-label="'+t('Edit |সম্পাদনা ')+fieldName(k)+'"')
   }
   s+='</div>'
@@ -301,7 +303,11 @@ function carryOn(){
 }
 document.oninput=e=>{
  const el=e.target
- if(el.tagName==='TEXTAREA')answers[el.dataset.key]=el.value
+ if(el.tagName==='TEXTAREA'){
+  const k=el.dataset.key
+  delete skipped[k];if(answers[k]===undefined)delete hidden[k]
+  answers[k]=el.value
+ }
  // Checklist ticks have no data-id. They are not answers and stay on the page only.
  if(el.type==='checkbox'&&el.dataset.id){hidden[el.dataset.id]=!el.checked;syncPriority()}
 }
@@ -311,12 +317,14 @@ document.onchange=e=>{
 }
 function beginRole(a){
  clear();assisted=a==='assisted';assessmentDate=new Date();family=a==='other'
- fields.concern[1]=family?['The person concerned|তিনি নিজে','I have|আমি নিজে','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]:['I have|আমি নিজে','Someone close to me|আমার কাছের কেউ','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]
+ fields.concern[1]=family?['The person concerned|তিনি নিজে','I did|আমি নিজে','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]:['I did|আমি নিজে','Someone close to me|আমার কাছের কেউ','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]
+ // The button already says this. It stays editable, and routing reads it like any other answer. PENDING CLINICAL APPROVAL.
+ answers.concern=family?1:0
  active=true;page='gate'
 }
 let calledAt=0
 // True when leaving now would lose something, because answers exist only in this tab.
-const atRisk=()=>active&&Object.keys(answers).some(has)
+const atRisk=()=>active&&Object.keys(answers).some(k=>k!=='concern'&&has(k))
 document.onclick=e=>{
  if(e.target.closest('a[href^="tel:"]'))calledAt=Date.now()
  // Jump without changing the address, so Back still returns to the previous screen.
@@ -340,7 +348,6 @@ document.onclick=e=>{
  }
  if(!emergency&&page==='care'){
   if(a==='careBack'){page=careReturn;render();return}
-  if(a==='country0'||a==='country1'){abroad=a==='country1';render(false);m.querySelector('[data-a="'+a+'"]').focus();return}
   if(a==='carePrint'){
    $('#paper').innerHTML=carePrintout()
    window.print();return
@@ -401,6 +408,7 @@ document.onclick=e=>{
  else if(a==='next'&&['danger','onset'].includes(step)&&pendingCheck())page=pendingCheck()
  else if(['next','back','skip'].includes(a)){
   // Skip only moves on. Remove answer is the one action that deletes.
+  if(a==='skip'&&!has(step))skipped[step]=true
   if(editing){endEdit();page='review'}
   else advance(a==='back'?-1:1)
  }
