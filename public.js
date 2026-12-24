@@ -1,5 +1,5 @@
 const guides={
- care:['Find doctors|ডাক্তার খুঁজুন','Find a doctor, prepare for a call and print a visit checklist.|ডাক্তার খুঁজুন, ফোনে কথা বলার প্রস্তুতি নিন ও তালিকা ছাপান।'],
+ care:['A Guide to Visiting a Doctor|ডাক্তার দেখানোর নির্দেশিকা','How to choose a doctor, what to ask, what to bring and a checklist to print.|কীভাবে ডাক্তার বাছবেন, কী জিজ্ঞেস করবেন, কী সঙ্গে নেবেন ও ছাপানোর মতো তালিকা।'],
  nurses:['Find nurses|নার্স খুঁজুন','How to find a home nurse and what to check first.|বাড়ির জন্য নার্স কীভাবে খুঁজবেন ও আগে কী যাচাই করবেন।'],
  home:['Memory and doctor visit preparation|স্মৃতি নিয়ে ডাক্তার দেখানোর প্রস্তুতি','Organise what you’ve noticed for a doctor’s visit. This guide cannot diagnose or rule out dementia.|ডাক্তারের সঙ্গে কথা বলার জন্য যা লক্ষ করেছেন তা গুছিয়ে নিন। এই নির্দেশিকা দিয়ে ডিমেনশিয়া নির্ণয় বা নাকচ করা যায় না।'],
  signs:['Everyday changes|দৈনন্দিন পরিবর্তন','Was the same bill paid twice? One incident alone cannot tell you the cause.|একই বিল দুবার দেওয়া হয়েছে? একটি ঘটনা থেকে কারণ জানা যায় না।','Write down what changed, when it started and whether help was needed. Was the payment method new? Compare with the person’s usual routine.|কী বদলেছে, কবে থেকে আর সাহায্য লেগেছে কি না লিখুন। বিল দেওয়ার পদ্ধতি কি নতুন ছিল? আগের অভ্যাসের সঙ্গে মিলিয়ে দেখুন।'],

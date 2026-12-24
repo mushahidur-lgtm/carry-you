@@ -1,6 +1,7 @@
 // The same copy is compiled into the no-script page and used for print and local speech.
-const careName='Find doctors|ডাক্তার খুঁজুন'
-const careIntro='You can contact a doctor without completing this guide. Choose who helps and what to share.|এই নির্দেশিকা শেষ না করেও ডাক্তার দেখানো যায়। কে সাহায্য করবেন আর কী জানাবেন তা আপনি ঠিক করুন।'
+const careName='A Guide to Visiting a Doctor|ডাক্তার দেখানোর নির্দেশিকা'
+const careSubtitle='How to choose a doctor, what to ask and a checklist to print|কীভাবে ডাক্তার বাছবেন, কী জিজ্ঞেস করবেন ও ছাপানোর মতো তালিকা'
+const careIntro='You can see a doctor without answering the questions on this site. Choose who helps and what to share.|এই সাইটের প্রশ্নের উত্তর না দিয়েও ডাক্তার দেখানো যায়। কে সাহায্য করবেন আর কী জানাবেন তা আপনি ঠিক করুন।'
 const scriptText='We’ve noticed changes in memory and everyday tasks. Could we arrange a visit with a doctor? What should we bring, and what will it cost?|স্মৃতি আর দৈনন্দিন কাজে কিছু পরিবর্তন লক্ষ করেছি। ডাক্তার দেখানোর জন্য কি সময় নেওয়া যাবে? কী কী সঙ্গে আনতে হবে আর খরচ কত?'
 const items=['Examples and dates|উদাহরণ ও তারিখ','When the changes began|কখন পরিবর্তন শুরু হয়েছে','Daily tasks and help needed|দৈনন্দিন কাজ ও প্রয়োজনীয় সাহায্য','Current medicines|বর্তমান ওষুধ','Questions for the doctor|ডাক্তারকে করার প্রশ্ন']
 const localCare='Contact a local primary care doctor or general medicine clinic. In an emergency call your local emergency number.|স্থানীয় সাধারণ চিকিৎসক বা মেডিসিন বিভাগে যোগাযোগ করুন। জরুরি অবস্থায় স্থানীয় জরুরি নম্বরে কল করুন।'
@@ -28,19 +29,67 @@ function resources(tx,fresh,urgentCare=false){
  '<h3>'+tx('Shastho Batayon|স্বাস্থ্য বাতায়ন')+'</h3><p>'+tx(advice)+'</p><a class="call" href="tel:16263">'+tx('Call 16263|১৬২৬৩-এ কল করুন')+'</a><h3>'+tx('Find a facility|চিকিৎসাকেন্দ্র খুঁজুন')+'</h3><p>'+tx(urgentCare?urgentRegistry:registry)+'</p><a href="https://hris.mohfw.gov.bd/public/facility-registry" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+tx('DGHS directory · external site ↗|স্বাস্থ্য অধিদপ্তরের তালিকা · অন্য সাইট ↗')+'</a>'+
  (urgentCare?'':'<p>'+tx(alternate)+'</p>')+'</section>'
 }
-function handout(tx,urgentCare=false){
- return '<section class="handout"><h2>'+tx('What to say when calling|ফোনে কী বলবেন')+'</h2><blockquote>“'+tx(urgentCare?urgentScript:scriptText)+'”</blockquote><h2>'+tx('Bring to your visit|সঙ্গে নিন')+'</h2>'+(urgentCare?'<p>'+tx(noDelay)+'</p>':'')+'<ul>'+items.map(v=>'<li>'+tx(v)+'</li>').join('')+'</ul></section>'
+// Urgent readers get the short list. The guide has the full one.
+function handout(tx){
+ return '<section class="handout"><h2>'+tx('What to say when calling|ফোনে কী বলবেন')+'</h2><blockquote>“'+tx(urgentScript)+'”</blockquote><h2>'+tx('Bring to your visit|সঙ্গে নিন')+'</h2>'+'<p>'+tx(noDelay)+'</p><ul>'+items.map(v=>'<li>'+tx(v)+'</li>').join('')+'</ul></section>'
+}
+// The Doctors Guide. guideBody makes the screen, no-script and paper versions from the same copy.
+const guideIntro='This page helps you choose a doctor, prepare for the visit and talk with the doctor. Carry You does not list or recommend doctors or hospitals.|ডাক্তার বেছে নেওয়া, দেখানোর আগে প্রস্তুতি নেওয়া ও ডাক্তারের সঙ্গে কথা বলতে এই পাতা সাহায্য করবে। Carry You কোনো ডাক্তার বা হাসপাতালের তালিকা দেয় না, সুপারিশও করে না।'
+const guideSudden='Sudden confusion, or a sudden change in alertness, thinking or behaviour, needs urgent medical help. Do not wait for a routine appointment.|হঠাৎ বিভ্রান্তি, কিংবা সজাগ থাকা, চিন্তা বা আচরণে হঠাৎ বদল দেখা দিলে জরুরি চিকিৎসা দরকার। সাধারণ সাক্ষাতের জন্য অপেক্ষা করবেন না।'
+const guideTicks='Ticks are not saved or sent. They clear when you leave this page or change the language, display or country.|টিক চিহ্ন সেভ বা পাঠানো হয় না। পাতা ছাড়লে অথবা ভাষা, ডিসপ্লে বা দেশ বদলালে মুছে যায়।'
+const bookTitle='Before booking an appointment|সাক্ষাতের সময় নেওয়ার আগে',askTitle='Questions to ask before booking|সময় নেওয়ার আগে যা জিজ্ঞেস করবেন',bringTitle='What to bring to the appointment|সাক্ষাতে যা সঙ্গে নেবেন',duringTitle='During the appointment|ডাক্তারের সঙ্গে কথা বলার সময়',afterTitle='After the appointment|ডাক্তার দেখানোর পরে'
+const startTitle='Where to start|কোথা থেকে শুরু করবেন'
+const startNotes=['A general physician is often a good place to start. They can listen to your concerns, look for common causes and refer you to a specialist if needed.|শুরুতে একজন সাধারণ চিকিৎসক বা মেডিসিনের ডাক্তার দেখানো অনেক ক্ষেত্রেই ভালো। তিনি আপনার কথা শুনে সাধারণ কারণগুলো খুঁজে দেখতে পারেন। দরকার হলে বিশেষজ্ঞের কাছে পাঠাতে পারেন।','Not everyone with memory changes needs a specialist straight away. It depends on the person’s health and what has changed. If things are getting worse quickly, seek medical advice promptly.|স্মৃতিতে পরিবর্তন হলেই সবার শুরুতে বিশেষজ্ঞ দেখানোর দরকার হয় না। এটি তাঁর স্বাস্থ্য ও পরিবর্তনের ধরনের ওপর নির্ভর করে। অবস্থা দ্রুত খারাপ হলে দেরি না করে চিকিৎসকের পরামর্শ নিন।']
+const specialistTitle='Specialists you may be referred to|যেসব বিশেষজ্ঞের কাছে পাঠানো হতে পারে'
+const specialists=[['Neurologist|নিউরোলজিস্ট (স্নায়ুরোগ বিশেষজ্ঞ)','Conditions of the brain and nerves.|মস্তিষ্ক ও স্নায়ুর রোগ দেখেন।'],['Psychiatrist|সাইকিয়াট্রিস্ট (মনোরোগ বিশেষজ্ঞ)','Mental health, mood and behaviour. Some also assess memory problems.|মানসিক স্বাস্থ্য, মন-মেজাজ ও আচরণের সমস্যা দেখেন। কেউ কেউ স্মৃতির সমস্যাও দেখেন।'],['Geriatrician|জেরিয়াট্রিশিয়ান (প্রবীণদের চিকিৎসক)','The overall health of older adults.|বয়স্ক মানুষের সার্বিক স্বাস্থ্য দেখেন।'],['Others|অন্যান্য','For example a hearing or eye specialist, if your doctor thinks another problem is playing a part.|যেমন কান বা চোখের ডাক্তার, যদি চিকিৎসক মনে করেন অন্য কোনো সমস্যাও এর সঙ্গে জড়িত।']]
+const considerTitle='What to consider when choosing|ডাক্তার বাছাইয়ের সময় যা ভাববেন'
+const consider=['Experience treating older adults|বয়স্ক মানুষের চিকিৎসার অভিজ্ঞতা','Experience assessing memory loss and changes in thinking|স্মৃতি কমে যাওয়া ও চিন্তার পরিবর্তন পরীক্ষা করার অভিজ্ঞতা','Experience with concerns about dementia, including Alzheimer’s disease|আলঝেইমারসহ ডিমেনশিয়া (স্মৃতি ও চিন্তাশক্তি কমে যাওয়ার রোগ) নিয়ে কাজের অভিজ্ঞতা','Qualifications, and current registration to practise as a doctor|শিক্ষাগত যোগ্যতা ও চিকিৎসক হিসেবে বর্তমান নিবন্ধন','A language the patient is comfortable speaking|রোগী স্বচ্ছন্দে বলতে পারেন এমন ভাষায় কথা বলার সুবিধা','Location, transport, stairs, lift and toilets|জায়গা, যাতায়াত, সিঁড়ি, লিফট ও টয়লেটের ব্যবস্থা','Consultation fees|ডাক্তার দেখানোর ফি','How long an appointment lasts|প্রতি সাক্ষাতে কতটা সময় দেওয়া হয়','Whether follow-up appointments are available|পরে আবার দেখানোর সুযোগ আছে কি না','Whether a family caregiver can come in too|পরিবারের কেউ সঙ্গে ভেতরে যেতে পারবেন কি না']
+const askIntro='Call the clinic or hospital. You do not need to ask everything. Choose what matters to you.|ক্লিনিক বা হাসপাতালে ফোন করুন। সব প্রশ্ন করার দরকার নেই। যেগুলো আপনার জন্য জরুরি সেগুলো বেছে নিন।'
+const askList=['Does the doctor assess patients with memory loss or changes in thinking?|ডাক্তার কি স্মৃতি কমে যাওয়া বা চিন্তার পরিবর্তন আছে এমন রোগী দেখেন?','Does the doctor have experience with dementia-related concerns?|ডিমেনশিয়া-সংক্রান্ত সমস্যা নিয়ে ডাক্তারের কি অভিজ্ঞতা আছে?','Can a family caregiver come in with the patient?|রোগীর সঙ্গে পরিবারের কেউ কি ভেতরে যেতে পারবেন?','How long is the first consultation?|প্রথম সাক্ষাতে কতটা সময় পাওয়া যাবে?','What documents or medical records should we bring?|কী কী কাগজপত্র বা চিকিৎসার রেকর্ড আনতে হবে?','Are previous test results useful?|আগের পরীক্ষার রিপোর্ট কি কাজে লাগবে?','What is the consultation fee?|ডাক্তার দেখানোর ফি কত?','How are follow-up appointments arranged?|পরে আবার দেখানোর ব্যবস্থা কীভাবে হয়?','Is the clinic easy to use for an older person who has difficulty walking?|হাঁটাচলায় কষ্ট হয় এমন বয়স্ক মানুষের জন্য কি ক্লিনিকে সহজে যাওয়া-আসার ব্যবস্থা আছে?','Which languages can the doctor speak with us?|ডাক্তার আমাদের সঙ্গে কোন কোন ভাষায় কথা বলতে পারেন?']
+const bringIntro='Bring what you have. Do not put off the visit because something is missing.|যা আছে তাই নিয়ে যান। কিছু না পেলেও সাক্ষাৎ পিছিয়ে দেবেন না।'
+const bringGroups=[
+ ['Patient information|রোগীর তথ্য',['ID and basic personal details|পরিচয়পত্র ও প্রয়োজনীয় ব্যক্তিগত তথ্য','Known medical conditions|আগে থেকে জানা অসুখ','Family medical history, if known|পরিবারে কার কী অসুখ ছিল, জানা থাকলে']],
+ ['Medical records|চিকিৎসার কাগজপত্র',['Earlier medical reports|আগের চিকিৎসার রিপোর্ট','Test results and scans, if you have them|পরীক্ষার ফলাফল ও স্ক্যান, থাকলে','Hospital discharge papers, if any|হাসপাতালের ছাড়পত্র, থাকলে','Any diagnosis already given|আগে কোনো রোগ ধরা পড়ে থাকলে তার তথ্য']],
+ ['Medicines|ওষুধ',['A list of current medicines|এখন যেসব ওষুধ চলছে তার তালিকা','The dose of each one, if known|প্রতিটির মাত্রা, জানা থাকলে','Vitamins and supplements|ভিটামিন ও সাপ্লিমেন্ট','Medicine allergies or past bad reactions|ওষুধে অ্যালার্জি বা আগে কোনো খারাপ প্রতিক্রিয়া']],
+ ['Changes in memory and behaviour|স্মৃতি ও আচরণের পরিবর্তন',['When you first noticed the changes|কবে প্রথম পরিবর্তন লক্ষ করেছেন','Examples of memory difficulties|স্মৃতির সমস্যার উদাহরণ','Changes in behaviour, mood or personality|আচরণ, মেজাজ বা স্বভাবের পরিবর্তন','Changes in sleep, eating or daily activities|ঘুম, খাওয়া বা দৈনন্দিন কাজে পরিবর্তন','Whether the changes came slowly or suddenly|পরিবর্তন ধীরে ধীরে নাকি হঠাৎ এসেছে','How the changes affect everyday life|দৈনন্দিন জীবনে এর কী প্রভাব পড়ছে']],
+ ['Questions for the doctor|ডাক্তারের জন্য প্রশ্ন',['A written list of concerns|উদ্বেগের বিষয়গুলোর লিখিত তালিকা','Questions the patient or caregiver wants answered|রোগী বা পরিবারের যেসব প্রশ্নের উত্তর দরকার']]
+]
+const notesTip='Keep short notes as things happen, with the date. It is hard to remember everything during the appointment.|কিছু ঘটলে তারিখসহ ছোট করে লিখে রাখুন। সাক্ষাতের সময় সব কথা মনে করা কঠিন।'
+const duringIntro='The patient should stay involved in decisions about their own care as much as possible.|নিজের চিকিৎসার সিদ্ধান্তে রোগীকে যতটা সম্ভব সঙ্গে রাখুন।'
+const duringList=['Let the patient explain their concerns first, where possible.|সম্ভব হলে রোগীকে আগে নিজের কথা বলতে দিন।','Respect their independence and dignity. Let them answer for themselves.|তাঁর স্বাধীনতা ও মর্যাদাকে সম্মান করুন। নিজের উত্তর তাঁকেই দিতে দিন।','Share what you have seen without speaking over them.|তাঁর কথার মাঝে কথা না বলে আপনি যা দেখেছেন তা জানান।','Give clear examples of changes in memory or behaviour.|স্মৃতি বা আচরণের পরিবর্তনের স্পষ্ট উদাহরণ দিন।','If you do not understand a medical word, ask what it means.|চিকিৎসার কোনো শব্দ না বুঝলে তার মানে জিজ্ঞেস করুন।','Write down what the doctor advises.|ডাক্তার যা পরামর্শ দেন তা লিখে রাখুন।','Ask whether tests, a referral to another doctor or a follow-up visit are needed.|কোনো পরীক্ষা, অন্য ডাক্তার দেখানো বা আবার আসার দরকার আছে কি না জিজ্ঞেস করুন।']
+const afterList=['Go over the doctor’s advice together.|ডাক্তারের পরামর্শ একসঙ্গে আবার দেখে নিন।','Make sure you understand any prescribed medicine and its instructions.|কোনো ওষুধ দেওয়া হলে সেটি ও তার নিয়ম ঠিকমতো বুঝে নিন।','Contact the clinic about anything that is not clear.|কিছু পরিষ্কার না হলে ক্লিনিকে যোগাযোগ করে জেনে নিন।','Book any follow-up visits the doctor asked for.|ডাক্তার আবার আসতে বললে তার সময় নিয়ে রাখুন।','Keep reports, prescriptions and notes together.|রিপোর্ট, প্রেসক্রিপশন ও নোট এক জায়গায় গুছিয়ে রাখুন।','Watch for changes and write them down with the date.|পরিবর্তন খেয়াল করুন ও তারিখসহ লিখে রাখুন।','Know whom to contact if your concerns get worse.|উদ্বেগ বাড়লে কার সঙ্গে যোগাযোগ করবেন জেনে রাখুন।']
+const sheetTitle='Appointment preparation checklist|ডাক্তার দেখানোর প্রস্তুতির তালিকা'
+const sheetNote='Keep this sheet private. It does not give a diagnosis.|কাগজটি গোপন রাখুন। এটি রোগ নির্ণয় করে না।'
+const contactsTitle='Useful contacts|দরকারি যোগাযোগ'
+const script=tx=>'<section class="handout"><h3>'+tx('What to say when calling|ফোনে কী বলবেন')+'</h3><blockquote>“'+tx(scriptText)+'”</blockquote></section>'
+// o.paper keeps only the checklist. o.abroad leaves out the Bangladesh emergency number. o.later hides the routine call script, because the urgent one is already shown.
+function guideBody(tx,o){
+ const h2=(s,id)=>'<h2 id="'+id+'" tabindex="-1">'+tx(s)+'</h2>',h3=s=>'<h3>'+tx(s)+'</h3>',para=s=>'<p>'+tx(s)+'</p>',ul=list=>'<ul>'+list.map(s=>'<li>'+s+'</li>').join('')+'</ul>'
+ const ticks=list=>'<ul class="ticks">'+list.map(s=>'<li>'+(o.paper?'□ '+tx(s):'<label><input type="checkbox" autocomplete="off"><span>'+tx(s)+'</span></label>')+'</li>').join('')+'</ul>'
+ const groups=()=>bringGroups.map(([name,list])=>'<div class="group">'+h3(name)+ticks(list)+'</div>').join('')
+ if(o.paper)return '<section class="visitSheet"><h1>'+tx(sheetTitle)+'</h1>'+para(sheetNote)+para('Date and time ____________________   Doctor or clinic ____________________|তারিখ ও সময় ____________________   ডাক্তার বা ক্লিনিক ____________________')+
+  '<h2>'+tx(askTitle)+'</h2>'+ticks(askList)+'<h2>'+tx(bringTitle)+'</h2>'+groups()+'<div class="group">'+h3('My questions|আমার প্রশ্ন')+'<hr><hr><hr></div></section>'
+ const sudden='<div class="notice"><p>'+tx(guideSudden)+'</p>'+(o.abroad?'':'<a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a>')+'</div>'
+ const jump=(id,s)=>'<a href="'+o.path+'#'+id+'" data-jump="'+id+'">'+tx(s)+'</a>'
+ return '<nav class="jumps" aria-label="'+tx('On this page|এই পাতায়')+'">'+jump('guide-book',bookTitle)+jump('guide-ask',askTitle)+jump('guide-bring',bringTitle)+jump('guide-during',duringTitle)+jump('guide-after',afterTitle)+(o.later?'':jump('guide-contacts',contactsTitle))+'</nav>'+
+ '<section>'+h2(bookTitle,'guide-book')+h3(startTitle)+startNotes.map(para).join('')+h3(specialistTitle)+ul(specialists.map(([a,b])=>'<strong>'+tx(a)+'</strong>: '+tx(b)))+h3(considerTitle)+ul(consider.map(tx))+'</section>'+
+ '<section>'+h2(askTitle,'guide-ask')+para(askIntro)+para(guideTicks)+ticks(askList)+'</section>'+(o.later?'':script(tx))+
+ '<section>'+h2(bringTitle,'guide-bring')+para(bringIntro)+groups()+para(notesTip)+(o.print||'')+'</section>'+
+ '<section>'+h2(duringTitle,'guide-during')+para(duringIntro)+ul(duringList.map(tx))+'</section>'+
+ '<section>'+h2(afterTitle,'guide-after')+ul(afterList.map(tx))+sudden+'</section>'
 }
 let abroad=false,careReturn='home'
 function currentResources(){return new Date(Date.now()+21600000).toISOString().slice(0,10)<expiry}
 function carePage(){
  if(emergency||action()==='emergency')return emergencyView()
  const urgentCare=action()==='prompt'
- const lead=urgentCare?(abroad?'<div class=warning role=alert>'+t(abroadUrgent)+'</div>'+p(urgent):guidance())+p(urgentWhere)+p(nearest):(cautious()?cautionBox(!abroad):'')+p(routine)+p(careIntro)
+ const lead=urgentCare?(abroad?'<div class=warning role=alert>'+t(abroadUrgent)+'</div>'+p(urgent):guidance())+p(urgentWhere)+p(nearest):(cautious()?cautionBox(!abroad):'')+p(guideIntro)+p(careIntro)
+ const guide=print=>guideBody(t,{path:routeFor('care',bn),abroad,later:urgentCare,print})
+ const contacts='<div class="countries">'+['Bangladesh|বাংলাদেশ','Outside Bangladesh|বাংলাদেশের বাইরে'].map((v,i)=>'<button aria-pressed="'+(Number(abroad)===i)+'" data-a="country'+i+'">'+t(v)+'</button>').join('')+'</div>'+
+ (abroad?(urgentCare?'':p(localCare)):resources(t,currentResources(),urgentCare))
+ const printing=btn(urgentCare?'Print call script and checklist|কথোপকথন ও তালিকা ছাপান':'Print appointment checklist|সাক্ষাতের তালিকা ছাপান','carePrint','primary')+p('The printed boxes are blank.|ছাপানো ঘরগুলো ফাঁকা থাকবে।')
  return btn(careReturn==='home'?'Home|শুরু':'Go back|ফিরে যান','careBack','link')+title(careName)+lead+listenButton()+
- '<div class="countries">'+['Bangladesh|বাংলাদেশ','Outside Bangladesh|বাংলাদেশের বাইরে'].map((v,i)=>'<button aria-pressed="'+(Number(abroad)===i)+'" data-a="country'+i+'">'+t(v)+'</button>').join('')+'</div>'+
- (abroad?(urgentCare?'':p(localCare)):resources(t,currentResources(),urgentCare))+
- handout(t,urgentCare)+btn('Print call script and checklist|কথোপকথন ও তালিকা ছাপান','carePrint','primary')+
+ (urgentCare?contacts+handout(t)+printing+p(helpLater)+guide(''):guide(printing)+'<h2 id="guide-contacts" tabindex="-1">'+t(contactsTitle)+'</h2>'+contacts)+
  p('Printing is optional. Refreshing clears your draft unless you saved it on this device. The directory opens in another tab without your notes.|ছাপানো ঐচ্ছিক। এই ডিভাইসে সেভ না করলে রিফ্রেশে খসড়া মুছে যায়। তালিকা নতুন ট্যাবে খুলবে, আপনার নোট যাবে না।')+
  '<div class="careLink">'+btn(helpName,'nurses')+'<span>'+t(helpSubtitle)+'</span></div>'+guideActions()
 }
@@ -48,7 +97,8 @@ function carePrintout(){
  const urgentCare=action()==='prompt'
  return printBrand()+p(urgent)+(urgentCare?p(abroad?abroadUrgent:promptHelp):cautious()?p(cautionText()):'')+
  p(abroad?(urgentCare?'':localCare):'Bangladesh · 999 for emergencies|বাংলাদেশ · জরুরি সেবা ৯৯৯')+(urgentCare?p(urgentWhere)+p(nearest):'')+
- (abroad?'':resources(t,currentResources(),urgentCare))+handout(t,urgentCare)
+ (urgentCare?(abroad?'':resources(t,currentResources(),true))+handout(t)+p(helpLater):'')+guideBody(t,{paper:true})+
+ (urgentCare?'':script(t)+(abroad?'':resources(t,currentResources())))
 }
 // Voices read long numbers as thousands, so spell the digits. The script blank is not read.
 const aloud=s=>t(s).replace(/ ?_+/,'').replace(':.','.').replace(':।','।').replace('16263','1 6 2 6 3').replace('999','nine nine nine').replace('১৬২৬৩','এক ছয় দুই ছয় তিন').replace('৯৯৯','নয় নয় নয়')
@@ -58,6 +108,9 @@ function spokenContacts(urgentCare){
 function careSpeech(){
  if(action()==='prompt')return sentences([careName,...(abroad?[abroadUrgent,urgent]:[promptHelp,spokenEmergency]),urgentWhere,nearest,
   ...(abroad?[]:[aloud(notEmergency),...spokenContacts(true)]),aloud(urgentScript),noDelay,...items])
- return sentences([careName,...(cautious()?[cautionText(),...(abroad?[]:[spokenEmergency])]:[]),routine,careIntro,...(abroad?[localCare]:[...spokenContacts(),alternate]),scriptText,...items])
+ return sentences([careName,...(cautious()?[cautionText(),...(abroad?[]:[spokenEmergency])]:[]),guideIntro,careIntro,
+  bookTitle,startTitle,...startNotes,specialistTitle,...specialists.flat(),considerTitle,...consider,askTitle,askIntro,...askList,scriptText,
+  bringTitle,bringIntro,...bringGroups.flatMap(([name,list])=>[name,...list]),notesTip,duringTitle,duringIntro,...duringList,afterTitle,...afterList,guideSudden,...(abroad||cautious()?[]:[spokenEmergency]),
+  contactsTitle,...(abroad?[localCare]:[...spokenContacts(),alternate])])
 }
-if(typeof module!=='undefined')module.exports={resources,handout,localCare,routine,checked,expiry}
+if(typeof module!=='undefined')module.exports={resources,guideBody,guideIntro,contactsTitle,localCare,routine,checked,expiry}

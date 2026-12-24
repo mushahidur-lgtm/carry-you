@@ -219,7 +219,7 @@ output{overflow-wrap:anywhere}
 .careLinks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
 .careLinks .careLink{margin:0;flex-wrap:nowrap}
 .careLinks .careLink button{flex:0 0 auto;min-width:9.5rem;justify-content:center}
-@media(max-width:760px){.careLinks{grid-template-columns:1fr}}
+@media(max-width:1040px){.careLinks{grid-template-columns:1fr}}
 @media(max-width:480px){.careLinks .careLink{flex-wrap:wrap}.careLinks .careLink button{flex:1 1 100%}}
 .easy .careLinks{grid-template-columns:1fr}
 .easy .careLinks .careLink{flex-wrap:wrap}
@@ -237,3 +237,26 @@ output{overflow-wrap:anywhere}
 .ticks input{flex:none;margin:2px 0 0}
 .ticks li>p{margin:0 0 8px 37px}
 @media print{.listing,.ticks li{break-inside:avoid}#paper .homeCheck{break-before:page}#paper .ticks li>p{margin-left:20pt}}
+/* A Guide to Visiting a Doctor */
+.care h2:focus{outline:0}
+.care h2{margin-top:32px}
+.care h3{margin:22px 0 6px}
+.care li{margin:8px 0}
+.care .ticks li{margin:0}
+.care .notice p{color:inherit;margin:0 0 10px}
+@media print{
+ .visitSheet{font-size:11pt;line-height:1.35}
+ .visitSheet h1{font-size:18pt;margin:0 0 4pt}
+ .visitSheet h2{font-size:14pt;margin:10pt 0 2pt;border-bottom:1px solid;break-after:avoid}
+ .visitSheet h3{font-size:11.5pt;margin:0}
+ .visitSheet p{margin:4pt 0}
+ .visitSheet .ticks{margin:0}
+ .visitSheet .ticks li{padding:1.5pt 0 1.5pt 18pt;text-indent:-18pt}
+ .visitSheet .ticks li::first-letter{font-size:17pt;line-height:1}
+ .visitSheet .group{break-inside:avoid;padding-top:8pt}
+ .visitSheet hr{margin:20pt 0 0;border:none;border-top:1px solid #555}
+ .visitSheet~section{font-size:11pt;line-height:1.35;padding:0;margin:12pt 0 0;break-inside:avoid}
+ .visitSheet~section h2,.visitSheet~section h3{font-size:12pt;margin:8pt 0 0}
+ .visitSheet~section p{font-size:11pt;margin:3pt 0}
+ .visitSheet~section blockquote{margin:4pt 0}
+}

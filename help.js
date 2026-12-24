@@ -54,7 +54,7 @@ function listing(tx,e,today){
  '<p>'+outside(safe,e.website||e.source,e.name)+'</p>'+
  (e.phoneConfirmed?'<p class="confirmed" data-stale="'+staleFrom(e.phoneConfirmed)+'">'+tx(confirmedLine(e.phoneConfirmed))+'</p>'+(today>=staleFrom(e.phoneConfirmed)?staleNote(tx):''):'')+'</article>'
 }
-// o.care is the way to Find doctors: a button in the app, so answers stay, or a link without scripts. Paper has neither.
+// o.care is the way to the doctors guide: a button in the app, so answers stay, or a link without scripts. Paper has neither.
 function helpBody(tx,o){
  const h2=(s,id)=>'<h2'+(id?' id="'+id+'" tabindex="-1"':'')+'>'+tx(s)+'</h2>',h3=s=>'<h3>'+tx(s)+'</h3>',para=s=>'<p>'+tx(s)+'</p>',ul=list=>'<ul>'+list.map(s=>'<li>'+s+'</li>').join('')+'</ul>'
  const jump=(id,s)=>'<a href="'+o.path+'#'+id+'" data-jump="'+id+'">'+tx(s)+'</a>'
