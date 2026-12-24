@@ -8,6 +8,8 @@ const guides={
 }
 const sample='<section class="example"><strong>Fictional example · কাল্পনিক উদাহরণ</strong><p lang="en">Family observation · Last month, Mum paid one bill twice. She still shops independently. We now check receipts together.</p><p lang="bn">পরিবারের পর্যবেক্ষণ · গত মাসে মা একই বিল দুবার দিয়েছেন। এখনও নিজেই বাজার করেন। এখন আমরা একসঙ্গে রসিদ মিলিয়ে দেখি।</p><b>Could her new medicine play a role? · নতুন ওষুধের কোনো প্রভাব আছে কি?</b></section>'
 const reviewLine='18 Dec 2026 · Clinical and Bangla review pending. Use fictional examples only.|১৮ ডিসেম্বর ২০২৬ · চিকিৎসক ও বাংলা ভাষা বিশেষজ্ঞের পর্যালোচনা বাকি। শুধু কাল্পনিক উদাহরণ ব্যবহার করুন।'
+// The emergency and advice numbers are national, so this never sits next to them as a limit.
+const scopeNote='Carry You is made for families in Dhaka city. Local service information may not apply in other places.|Carry You ঢাকা শহরের পরিবারগুলোর জন্য তৈরি। স্থানীয় সেবার তথ্য অন্য জায়গায় প্রযোজ্য নাও হতে পারে।'
 const routeFor=(key,lang)=>'/carry-you/'+(lang?'bn':'en')+'/'+(key==='home'?'':key+'/')
 const inBrowser=typeof location!=='undefined'
 const parts=inBrowser?location.pathname.slice(10).split('/'):[]
@@ -68,4 +70,4 @@ async function shareGuide(a){
  }
  try{await navigator.clipboard.writeText(url);out.textContent=t('Link copied|লিংক কপি হয়েছে')}catch{out.textContent=url}
 }
-if(typeof module!=='undefined')module.exports={guides,routeFor,sample,reviewLine}
+if(typeof module!=='undefined')module.exports={scopeNote,guides,routeFor,sample,reviewLine}

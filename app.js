@@ -239,12 +239,13 @@ function render(focus=true){
  $('header').innerHTML+=preferences()
  route()
  if(!emergency&&!['urgent','exit'].includes(page))$('footer').innerHTML+=pilot()
+ if(['signs','talk','visit','health','sources'].includes(page))$('footer').innerHTML+=p(scopeNote)
  if(Object.hasOwn(guides,page))$('footer').innerHTML+=p('Pilot enquiries · Contact your inviting clinic without sending medical details.|পাইলট সম্পর্কে আমন্ত্রণকারী ক্লিনিকে যোগাযোগ করুন। চিকিৎসার তথ্য পাঠাবেন না।')
  let s=back()
  if(page==='home'){
  const saved=!active&&readDraft()
  s='<div class=hero><div class=intro><b class=tag>'+t('Before diagnosis|রোগ নির্ণয়ের আগে')+'</b>'+title('Noticing changes in <em>memory or thinking?</em>|স্মৃতি বা চিন্তায় <em>পরিবর্তন দেখছেন?</em>')+p(guides.home[1])+(saved?draftOffer(saved):row(...(active?[btn('Resume · '+who(),'resume','primary'),btn('Start over|নতুন করে শুরু','reset')]:[btn('For myself|নিজের জন্য','self','primary'),btn('For a family member|পরিবারের কারও জন্য','other'),btn('For myself with help|সহায়তা নিয়ে নিজের জন্য','assisted')])))+'</div>'+$('#art').innerHTML+'</div>'
- s+='<small class=privacy>'+icon('lock')+t('Free · No sign-in. Refreshing clears your answers unless you save them on this device. Downloads remain.|বিনামূল্যে · লগইন লাগে না। এই ডিভাইসে সেভ না করলে রিফ্রেশে উত্তর মুছে যায়। ডাউনলোড থেকে যায়।')+'</small><h2>'+t('Explore at your own pace|নিজের মতো করে দেখুন')+'</h2><div class=grid>'
+ s+='<small class=privacy>'+icon('pin')+t(scopeNote)+'</small><small class=privacy>'+icon('lock')+t('Free · No sign-in. Refreshing clears your answers unless you save them on this device. Downloads remain.|বিনামূল্যে · লগইন লাগে না। এই ডিভাইসে সেভ না করলে রিফ্রেশে উত্তর মুছে যায়। ডাউনলোড থেকে যায়।')+'</small><h2>'+t('Explore at your own pace|নিজের মতো করে দেখুন')+'</h2><div class=grid>'
  for(let [i,a,b,c] of [['◎','Early signs|প্রাথমিক লক্ষণ','Compare everyday examples|দৈনন্দিন উদাহরণ দেখুন','signs'],['☼','Brain health|মস্তিষ্কের যত্ন','Habits that may lower risk|ঝুঁকি কমাতে সহায়ক অভ্যাস','health'],['✎','Doctor visit|চিকিৎসকের সাক্ষাৎ','Checklist and printable notes|তালিকা ও ছাপার উপযোগী নোট','visit'],['','Family conversations|পরিবারের সঙ্গে কথা','How to start a conversation|কথা শুরু করার উপায়','talk']])s+=btn('<i aria-hidden=true>'+icon(c)+'</i><span>'+t(a)+'<small>'+t(b)+'</small></span>',c,'tile')
  s+='</div><div class="forms">'+btn('See a sample report|নমুনা রিপোর্ট দেখুন','visit','link')+btn('Print blank questionnaire|খালি প্রশ্নপত্র ছাপান','forms','link')+'</div><small class="approval">'+t(reviewLine)+'</small>'
  }

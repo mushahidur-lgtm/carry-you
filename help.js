@@ -2,7 +2,7 @@
 // Listings come from /providers.js, which the build limits to publishable entries.
 const helpName='Find nurses|নার্স খুঁজুন'
 const helpSubtitle='How to find a home nurse and what to check first|বাড়ির জন্য নার্স কীভাবে খুঁজবেন ও আগে কী যাচাই করবেন'
-const helpIntro='This page covers Dhaka. Call first to confirm services, hours and fees. A listing is not a recommendation.|এই পাতায় শুধু ঢাকার তথ্য আছে। আগে ফোন করে সেবা, সময় ও খরচ জেনে নিন। তালিকায় থাকা মানে সুপারিশ নয়।'
+const helpIntro='This page covers Dhaka city only. Call first to confirm services, hours and fees. A listing is not a recommendation.|এই পাতায় শুধু ঢাকা শহরের তথ্য আছে। আগে ফোন করে সেবা, সময় ও খরচ জেনে নিন। তালিকায় থাকা মানে সুপারিশ নয়।'
 const helpNotUrgent='These services are not for emergencies. In immediate danger or sudden illness, call 999.|এই সেবাগুলো জরুরি অবস্থার জন্য নয়। তাৎক্ষণিক বিপদে বা হঠাৎ অসুস্থ হলে ৯৯৯ নম্বরে কল করুন।'
 const helpLater='Get urgent care first. Use this page afterwards, for follow-up care.|আগে জরুরি চিকিৎসা নিন। এই পাতা পরের চিকিৎসা ও যত্নের জন্য।'
 const findTitle='How to find a nurse|কীভাবে নার্স খুঁজবেন',checkTitle='Before anyone enters your home|কাউকে বাড়িতে আনার আগে'

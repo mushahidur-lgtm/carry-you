@@ -83,7 +83,7 @@ function currentResources(){return new Date(Date.now()+21600000).toISOString().s
 function carePage(){
  if(emergency||action()==='emergency')return emergencyView()
  const urgentCare=action()==='prompt'
- const lead=urgentCare?(abroad?'<div class=warning role=alert>'+t(abroadUrgent)+'</div>'+p(urgent):guidance())+p(urgentWhere)+p(nearest):(cautious()?cautionBox(!abroad):'')+p(guideIntro)+p(careIntro)
+ const lead=urgentCare?(abroad?'<div class=warning role=alert>'+t(abroadUrgent)+'</div>'+p(urgent):guidance())+p(urgentWhere)+p(nearest):(cautious()?cautionBox(!abroad):'')+p(guideIntro)+p(scopeNote)+p(careIntro)
  const guide=print=>guideBody(t,{path:routeFor('care',bn),abroad,later:urgentCare,print})
  const contacts='<div class="countries">'+['Bangladesh|বাংলাদেশ','Outside Bangladesh|বাংলাদেশের বাইরে'].map((v,i)=>'<button aria-pressed="'+(Number(abroad)===i)+'" data-a="country'+i+'">'+t(v)+'</button>').join('')+'</div>'+
  (abroad?(urgentCare?'':p(localCare)):resources(t,currentResources(),urgentCare))
@@ -108,7 +108,7 @@ function spokenContacts(urgentCare){
 function careSpeech(){
  if(action()==='prompt')return sentences([careName,...(abroad?[abroadUrgent,urgent]:[promptHelp,spokenEmergency]),urgentWhere,nearest,
   ...(abroad?[]:[aloud(notEmergency),...spokenContacts(true)]),aloud(urgentScript),noDelay,...items])
- return sentences([careName,...(cautious()?[cautionText(),...(abroad?[]:[spokenEmergency])]:[]),guideIntro,careIntro,
+ return sentences([careName,...(cautious()?[cautionText(),...(abroad?[]:[spokenEmergency])]:[]),guideIntro,scopeNote,careIntro,
   bookTitle,startTitle,...startNotes,specialistTitle,...specialists.flat(),considerTitle,...consider,askTitle,askIntro,...askList,scriptText,
   bringTitle,bringIntro,...bringGroups.flatMap(([name,list])=>[name,...list]),notesTip,duringTitle,duringIntro,...duringList,afterTitle,...afterList,guideSudden,...(abroad||cautious()?[]:[spokenEmergency]),
   contactsTitle,...(abroad?[localCare]:[...spokenContacts(),alternate])])
