@@ -11,7 +11,8 @@ const findEmpty='We have no phone-confirmed providers to list yet.|ফোনে 
 const whoTitle='Caregiver or nurse?|কেয়ারগিভার নাকি নার্স?'
 const whoList=[['Trained caregiver|প্রশিক্ষিত কেয়ারগিভার','Washing, meals, company, routine and supervision.|গোসল, খাবার, সঙ্গ দেওয়া, দৈনন্দিন রুটিন ও দেখাশোনা।'],['Registered nurse|নিবন্ধিত নার্স','Injections, wound care, catheters, feeding tubes and other clinical care.|ইনজেকশন, ক্ষতের যত্ন, ক্যাথেটার, খাওয়ানোর নল ও অন্যান্য চিকিৎসা-সেবা।']]
 const whoNotes=['Not every home caregiver is a nurse. Ask who will come and what they are qualified to do.|বাড়িতে সেবা দেন এমন সবাই নার্স নন। কে আসবেন এবং কোন কাজের যোগ্যতা তাঁর আছে জিজ্ঞেস করুন।','A doctor or nurse should help decide what clinical care is needed.|কী ধরনের চিকিৎসা-সেবা দরকার তা ঠিক করতে ডাক্তার বা নার্সের সাহায্য নিন।','If you want a case worker, ask the provider whether they have a “care coordinator or nursing supervisor”. Not every provider has one.|কেস ওয়ার্কার চাইলে সেবাদাতাকে জিজ্ঞেস করুন তাঁদের “কেয়ার কো-অর্ডিনেটর বা নার্সিং সুপারভাইজার” আছেন কি না। সব প্রতিষ্ঠানে নাও থাকতে পারেন।']
-const nurseURL='http://bncdb.bnmc.gov.bd/admin/lic_num_src/',nurseLink='Nursing council registration search|নার্সিং কাউন্সিলের নিবন্ধন অনুসন্ধান'
+const nurseURL='https://bncdb.bnmc.gov.bd/verify/',nurseLink='Verify a nurse’s registration with BNMC|বিএনএমসিতে নার্সের নিবন্ধন যাচাই করুন'
+const nurseNote='You can use the official Bangladesh Nursing and Midwifery Council verification service to check a nurse’s registration details.|নার্সের নিবন্ধনের তথ্য যাচাই করতে বাংলাদেশ নার্সিং ও মিডওয়াইফারি কাউন্সিলের অফিসিয়াল যাচাই সেবা ব্যবহার করতে পারেন।'
 const checkGroups=[
  ['Before the first visit|প্রথম দিনের আগে',[
   'Get the person’s full name, photo ID and role.|তাঁর পুরো নাম, ছবিসহ পরিচয়পত্র ও দায়িত্ব জেনে নিন।',
@@ -63,7 +64,7 @@ function helpBody(tx,o){
  '<section>'+h2(findTitle,'find')+ul(findList.map(tx))+(o.list.length?o.list.map(e=>listing(tx,e,o.today)).join(''):para(findEmpty))+'</section>'+
  '<section>'+h2(whoTitle)+ul(whoList.map(([a,b])=>'<strong>'+tx(a)+'</strong>: '+tx(b)))+whoNotes.map(para).join('')+'</section>'+
  '<section class="homeCheck">'+h2(checkTitle,'checklist')+(o.paper?'':para(ticksNote))+
- checkGroups.map(([name,list],g)=>h3(name)+'<ul class="ticks">'+list.map((s,i)=>'<li>'+tick(s)+(g===0&&i===1?'<p>'+outside(tx,nurseURL,nurseLink)+'</p>':'')+'</li>').join('')+'</ul>').join('')+(o.print||'')+'</section>'+
+ checkGroups.map(([name,list],g)=>h3(name)+'<ul class="ticks">'+list.map((s,i)=>'<li>'+tick(s)+(g===0&&i===1?para(nurseNote)+'<p>'+outside(tx,nurseURL,nurseLink)+'</p>':'')+'</li>').join('')+'</ul>').join('')+(o.print||'')+'</section>'+
  (o.care?'<section>'+o.care+'</section>':'')
 }
 let helpReturn='home'
