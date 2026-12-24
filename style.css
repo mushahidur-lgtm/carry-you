@@ -174,7 +174,7 @@ header>.logo{white-space:nowrap}
 .contrast :focus-visible{outline-color:gold}
 output{overflow-wrap:anywhere}
 .fallback{margin:2rem auto}
-@media print{body main:has(.fallback){display:block!important}.fallback{padding:0;border:none;box-shadow:none}.fallback nav{display:none}}
+@media print{body:has(#paper:empty)>main{display:block!important}.fallback{padding:0;border:none;box-shadow:none}.fallback nav{display:none}}
 .forms{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .approval{display:block;color:var(--quiet);margin:14px 0}
 .hero .row{flex-wrap:wrap}

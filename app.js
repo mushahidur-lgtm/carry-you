@@ -206,7 +206,7 @@ function summary(){
 function printInfo(){
  return btn('Print blank worksheet|খালি ফর্ম ছাপান','blank')+p('Printing or saving a PDF can leave a copy on this device or printer. Clear & exit cannot remove those copies.|পিডিএফ বা প্রিন্টের কপি যন্ত্রে থেকে যেতে পারে। মুছে বের হলেও সেই কপি থাকবে।')
 }
-function printNotes(blank){
+function notesPaper(blank){
  const keys=blank?['story',...core,'before','onset','when','frequency','trend','impact','context','ask']:Object.values(sections()).flat()
  let html=printBrand()+p(guides.home[1])+title('Visit notes|সাক্ষাতের নোট')+(blank||hidden.respondent?'':who())
  for(const k of keys){
@@ -215,7 +215,15 @@ function printNotes(blank){
   html+='<div class=note><b>'+label+'</b><br>'+(blank?'____________________________':esc(noted(k)))+'</div>'
  }
  $('#paper').innerHTML=html+p(checklist)+p('Next step / follow-up date ___________________|পরবর্তী পদক্ষেপ / তারিখ ___________________')
- window.print()
+}
+function printNotes(blank){notesPaper(blank);window.print()}
+// Ctrl+P: use the page's own sheet, so notes left unticked stay off paper. Other pages print as shown (style.css).
+window.onbeforeprint=()=>{
+ if(emergency||$('#paper').innerHTML)return
+ if(page==='notes')notesPaper()
+ else if(page==='care')$('#paper').innerHTML=carePrintout()
+ else if(page==='nurses')$('#paper').innerHTML=helpPrintout()
+ else if(articles[page]?.sheet)$('#paper').innerHTML=articlePrintout()
 }
 window.onafterprint=()=>$('#paper').replaceChildren()
 // The follow-up screen still owed for a safety answer, if any.
