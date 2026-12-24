@@ -178,7 +178,6 @@ output{overflow-wrap:anywhere}
 .forms{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .approval{display:block;color:var(--quiet);margin:14px 0}
 .hero .row{flex-wrap:wrap}
-.hero .row button:last-child:nth-child(3){background:transparent;border:none;padding-inline:6px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:480px){.hero .row button{justify-content:center;flex:1 1 100%}.forms{gap:0}.tile,.intro,.panel{min-width:0;overflow-wrap:anywhere}}
 @media screen{button,summary,.prefs button{min-height:48px;min-width:48px}}
 .careLink,.countries,.pilot .row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
@@ -212,17 +211,47 @@ output{overflow-wrap:anywhere}
 .replies{margin-top:18px}html:not(.contrast) .panel .replies .urgent{color:#9b1835}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [role=alertdialog]:focus{outline:0}
-.saveBox{border-top:1px solid #eadfe3;margin-top:26px;padding-top:16px}
-.saveBox p{font-size:1rem;margin:8px 0 0}
 
-/* Find nurses */
-.careLinks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
-.careLinks .careLink{margin:0;flex-wrap:nowrap}
-.careLinks .careLink button{flex:0 0 auto;min-width:9.5rem;justify-content:center}
-@media(max-width:1040px){.careLinks{grid-template-columns:1fr}}
-@media(max-width:480px){.careLinks .careLink{flex-wrap:wrap}.careLinks .careLink button{flex:1 1 100%}}
-.easy .careLinks{grid-template-columns:1fr}
-.easy .careLinks .careLink{flex-wrap:wrap}
+/* The two journeys */
+.hero{grid-template-columns:1fr minmax(0,300px);align-items:center}
+.hero .intro{padding:22px 0 24px clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.hero .intro p{max-width:34em;margin-bottom:8px}
+.journeys{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.journey{display:flex;flex-direction:column;align-items:flex-start;border:2px solid #f3b9c4;background:#fff6f7;border-radius:24px;padding:clamp(18px,3vw,30px)}
+.journey.support{border-color:#a9d3ca;background:#f2faf8}
+.journey.support i{background:#d5ece7;color:#1c5f53}
+.journey h2{margin:14px 0 8px;font-size:1.55rem;line-height:1.2}
+.journey p{margin:0 0 18px}
+.journey button{margin-top:auto;width:100%;justify-content:center;text-align:center}
+@media screen{html:not(.contrast) .journey.support .primary{background:#1c5f53}}
+.journeyNav{display:flex;flex-wrap:wrap;gap:0 6px;margin-bottom:6px}
+.panel .grid{grid-template-columns:1fr 1fr;gap:12px}
+.panel .tile{display:flex;margin:0;padding:16px;flex-direction:row;align-items:center;font-size:1.08rem}
+.panel .tile small{font-size:.94rem;margin-bottom:0}
+.panel blockquote{margin:12px 0;border-left:4px solid var(--accent);padding:6px 16px}
+@media(max-width:760px){
+ .hero img,.journey i{display:none}
+ .hero,.journeys,.panel .grid{grid-template-columns:1fr}
+ /* Both journeys should show on the first screen. The footer repeats that this is not a diagnosis. */
+ .hero{background:none;border-radius:0}
+ .hero .intro{padding:0}
+ .hero h1{font-size:1.45rem;margin:0}
+ .hero h1 em{display:inline}
+ .hero h1+p{display:none}
+ .journeys{gap:12px;margin:12px 0}
+ .journey{padding:14px}
+ .journey h2{margin:0 0 6px;font-size:1.25rem}
+ .journey p{font-size:.98rem;line-height:1.4;margin-bottom:10px}
+}
+.easy .journeys,.easy .panel .grid{grid-template-columns:1fr}
+:is(.support,.memory,.talk,.about,.home-care,.after-appointment) h2:focus{outline:0}
+.panel li{margin:8px 0}
+.panel .ticks li{margin:0}
+.panel h3{margin:22px 0 6px}
+.panel .notice p{color:inherit;margin:0 0 10px}
+.panel .more{margin-top:16px}
+/* Finding and checking a home nurse */
 .nurses h2:focus{outline:0}
 .nurses h3{margin:22px 0 6px}
 .nurses li{margin:8px 0}

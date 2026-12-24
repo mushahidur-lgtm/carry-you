@@ -10,12 +10,12 @@ function promptFor(k,other=family){
  before:'How does this compare with the usual routine?|আগের অভ্যাসের সঙ্গে এখনকার কী পার্থক্য?',
  story:other?'What did you notice most recently?|সম্প্রতি কী লক্ষ করেছেন?':'What happened most recently?|সম্প্রতি কী ঘটেছে?',
  priority:'Which change matters most to you?|কোন পরিবর্তনটি আপনার কাছে সবচেয়ে গুরুত্বপূর্ণ?',
- ask:'What would you like to ask the doctor?|চিকিৎসককে কী জিজ্ঞেস করতে চান?'
+ ask:'What would you like to ask the doctor?|ডাক্তারকে কী জিজ্ঞেস করতে চান?'
  })[k]||fields[k][0]
 }
 function tipFor(k){
  return examples[core.indexOf(k)]||({
- concern:assisted?'Ask permission first. Read the question and enter the person’s own answer. They can skip or stop at any time.|আগে অনুমতি নিন। প্রশ্ন পড়ে তাঁর নিজের উত্তর লিখুন। তিনি যেকোনো সময় বাদ দিতে বা থামতে পারেন।':family?'Ask permission and share only what you observed.|অনুমতি নিয়ে আপনি যা দেখেছেন শুধু তা জানান।':'Think about what is usual for you.|আপনার স্বাভাবিক অভ্যাসের কথা ভাবুন।',
+ concern:assisted?'Ask permission first. Read the question and enter the person’s own answer. They can skip or stop at any time.|আগে অনুমতি নিন। প্রশ্ন পড়ে তাঁর নিজের উত্তর লিখুন। তিনি যেকোনো সময় বাদ দিতে বা থামতে পারেন।':family?'Where you can, talk with them about this first and share what you write. Put down only what you have seen. Please do not test, question or pressure them. Caring for someone does not mean you may share everything about them.|সম্ভব হলে আগে তাঁর সঙ্গে এ নিয়ে কথা বলুন এবং যা লিখছেন তাঁকে জানান। আপনি নিজে যা দেখেছেন শুধু তা লিখুন। তাঁকে পরীক্ষা, জেরা বা চাপ দেবেন না। যত্ন নেন বলেই তাঁর সব কথা অন্যকে জানানো যায় না।':'Think about what is usual for you.|আপনার স্বাভাবিক অভ্যাসের কথা ভাবুন।',
  danger:'For example, getting lost or leaving a cooker on.|যেমন পথ হারানো বা চুলা জ্বালিয়ে রাখা।',
  priority:'If you change this later, we will ask before removing linked example and timing details.|পরে বিষয় বদলালে সংশ্লিষ্ট উদাহরণ ও সময়ের তথ্য মোছার আগে জিজ্ঞেস করা হবে।',
  when:'An approximate time is fine.|আনুমানিক সময় দিলেই হবে।',
@@ -32,6 +32,7 @@ const spokenEmergency='In Bangladesh call nine nine nine. Elsewhere call local e
 function speechText(){
  if(page==='care')return careSpeech()
  if(page==='nurses')return helpSpeech()
+ if(Object.hasOwn(articles,page))return articleSpeech()
  if(page==='unsure')return sentences([unsureTitle,urgent,spokenEmergency,unsureExamples,...unsureReplies])
  if(page==='caution')return sentences([cautionHelp,urgent,spokenEmergency])
  if(page!=='questions')return (['gate','recheck'].includes(page)?t('Did any of these signs appear suddenly? |এগুলোর কোনোটি কি হঠাৎ দেখা দিয়েছে? '):'')+t(urgent)+' '+t(spokenEmergency)
@@ -95,9 +96,10 @@ function illustration(k){
  return '<svg class="picture" aria-hidden="true" viewBox="0 0 90 66"><ellipse cx="44" cy="34" rx="40" ry="30" fill="#fff0ec"/><circle cx="70" cy="20" r="13" fill="#f9c6b4"/><path d="M8 48q14-12 27 5t42-4" fill="none" stroke="#c4ded4" stroke-width="8" stroke-linecap="round"/><path transform="translate(14 5)" d="'+drawings[alias[k]||k]+'" fill="none" stroke="#7b2441" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></svg>'
 }
 function questionView(){
- const i=core.indexOf(step),tip=tipFor(step),opts=choices(step)
+ const i=core.indexOf(step),tip=tipFor(step),opts=choices(step),intro=sections().intro,n=intro.indexOf(step),last=step==='ask'||step===intro.at(-1)
  let s='<div class="qtop">'+illustration(step)+'<div><small>'+who()+'</small>'
  if(i>=0)s+='<div class=meter>'+t('Everyday changes|দৈনন্দিন পরিবর্তন')+' · '+(i+1)+' / 10</div><progress aria-label="'+t('Question|প্রশ্ন')+'" value="'+(i+1)+'" max="10"></progress>'
+ if(n>=0)s+='<div class=meter>'+t('Short questions|ছোট প্রশ্ন')+' · '+(n+1)+' / '+intro.length+'</div><progress aria-label="'+t('Question|প্রশ্ন')+'" value="'+(n+1)+'" max="'+intro.length+'"></progress>'
  s+='</div>'+listenButton()+'</div>'
  if(action()==='prompt')s+=guidance()
  else if(step==='danger'&&answers.danger===3)s+=cautionBox()
@@ -106,14 +108,14 @@ function questionView(){
  if(tip)s+=p(tip)
  if(opts.length)s+='<div role="group" aria-labelledby="question">'+opts.map(([v,label],j)=>btn(label,'pick'+j,'option').replace('<button','<button aria-pressed="'+(answers[step]===v)+'"')).join('')+'</div>'
  else s+='<small id="anon">'+t('Use fictional examples only. Leave out names and contact details.|শুধু কাল্পনিক উদাহরণ দিন। নাম ও যোগাযোগের তথ্য দেবেন না।')+'</small><textarea aria-labelledby="question" aria-describedby="anon" data-key="'+step+'" maxlength="600" autocomplete="off" spellcheck="false">'+esc(answers[step]||'')+'</textarea>'
- return s+row(editing?'':btn('Back|পেছনে','back'),btn(editing?'Save & review|সারাংশে ফিরুন':step==='ask'?'View summary|সারাংশ দেখুন':'Continue|এগিয়ে যান','next','primary'),...(editing?[btn('Cancel|বাতিল করুন','cancel')]:[]),...(has(step)?[btn('Remove answer|উত্তর মুছুন','remove','link')]:editing?[]:[btn('Skip|বাদ দিন','skip','link')]))+(editing||step==='ask'||easy?'':overview())
+ return s+row(editing?'':btn('Back|পেছনে','back'),btn(editing?'Save & review|সারাংশে ফিরুন':last?'View summary|সারাংশ দেখুন':'Continue|এগিয়ে যান','next','primary'),...(editing?[btn('Cancel|বাতিল করুন','cancel')]:[]),...(has(step)?[btn('Remove answer|উত্তর মুছুন','remove','link')]:editing?[]:[btn('Skip|বাদ দিন','skip','link')]))+(editing?'':(last||easy?'':overview())+btn('Leave the questions and see the guides|প্রশ্ন ছেড়ে নির্দেশিকা দেখুন','memory','link'))
 }
 function worksheet(other){
  const sections=[
- ['Starting out|শুরুর কথা',['concern','danger','story']],
+ ['Start here. These six are enough.|এখান থেকে শুরু করুন। এই ছয়টিই যথেষ্ট।',['concern','danger','story','onset','trend','impact']],
  ['Everyday changes|দৈনন্দিন পরিবর্তন',core],
  ['If a responsibility changed hands|দায়িত্ব বদলে থাকলে',['task','role','why']],
- ['One change to discuss, if any|আলোচনার জন্য একটি পরিবর্তন থাকলে',['priority','before','onset','when','frequency','trend','impact']],
+ ['One change to discuss, if any|আলোচনার জন্য একটি পরিবর্তন থাকলে',['priority','before','when','frequency']],
  ['Other information|অন্যান্য তথ্য',['context',...(other?['view','agree']:[]),'ask']]]
  let s='<article class="worksheet">'+printBrand()+''+title(other?'Family questionnaire|পরিবারের প্রশ্নপত্র':'Personal questionnaire|নিজের প্রশ্নপত্র')+p('Date __________   Tick one option or write an answer. Skip any question. A helper may write your answers with permission. Keep this sheet private. This cannot diagnose dementia.|তারিখ __________   একটি ঘরে টিক দিন বা উত্তর লিখুন। যেকোনো প্রশ্ন বাদ দিতে পারেন। অনুমতি নিয়ে কেউ উত্তর লিখে দিতে পারেন। কাগজটি গোপন রাখুন। এটি দিয়ে ডিমেনশিয়া নির্ণয় করা যায় না।')+p(urgent)+p('Bangladesh 999 · Elsewhere call local emergency services. If in immediate danger, stop and get help now.|বাংলাদেশ ৯৯৯ · অন্য দেশে স্থানীয় জরুরি নম্বরে কল করুন। তাৎক্ষণিক বিপদে থামুন ও এখনই সাহায্য নিন।')
  let n=0

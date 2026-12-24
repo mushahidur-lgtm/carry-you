@@ -32,7 +32,7 @@ const examples=[
 'Deciding what to buy for a usual meal.|প্রতিদিনের খাবারের জন্য কী কিনবেন তা ঠিক করা।',
 'Losing interest in a favourite activity or becoming unusually withdrawn.|পছন্দের কাজে আগ্রহ কমে যাওয়া বা অস্বাভাবিকভাবে গুটিয়ে যাওয়া।',
 'A relative now checks bills. Consider why that changed.|এখন পরিবারের কেউ বিল দেখেন। কেন এই পরিবর্তন হলো ভাবুন।']
-const unsure='Unsure|নিশ্চিত নই', yes='Yes|হ্যাঁ', no='No|না'
+const unsure='Not sure|নিশ্চিত নই', yes='Yes|হ্যাঁ', no='No|না'
 const labels=['Recent events|সাম্প্রতিক ঘটনা','Repeated questions|একই প্রশ্ন বারবার করা','Finding words|শব্দ মনে করা','Money and bills|টাকা ও বিল','Medicines|ওষুধ','Finding the way|পথ চেনা','Tasks at home|ঘরের কাজ','Decisions|সিদ্ধান্ত','Behaviour and interests|আচরণ ও আগ্রহ','Shared responsibilities|দায়িত্বের পরিবর্তন']
 const fields={
  concern:['Who has noticed a change?|পরিবর্তনটি কে লক্ষ করেছেন?', ['The person concerned|যাঁর বিষয়ে উদ্বেগ, তিনি নিজে','Someone close to them|তাঁর কাছের কেউ','Both|দুজনেই','No current concern|এখন কোনো উদ্বেগ নেই',unsure]],
@@ -51,7 +51,7 @@ const fields={
  context:['Any changes in sleep, mood, illness, hearing, vision or medicines?|ঘুম, মন, অসুস্থতা, শ্রবণ, দৃষ্টি বা ওষুধে কোনো পরিবর্তন?'],
  view:['What does the person say, if they wish to share?|তিনি চাইলে তাঁর নিজের কথাও লিখুন।'],
  agree:['Do your accounts differ?|আপনাদের অভিজ্ঞতা কি আলাদা?', ['We see it differently|আমাদের মত আলাদা','We agree|আমাদের মত মেলে','We haven’t discussed it|আমরা কথা বলিনি',unsure]],
- ask:['Questions for the doctor|চিকিৎসকের জন্য প্রশ্ন']
+ ask:['Questions for the doctor|ডাক্তারের জন্য প্রশ্ন']
 }
 const core=labels.map((label,i)=>{
  const id='q'+i

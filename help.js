@@ -1,19 +1,24 @@
-// Find nurses in Dhaka. The same copy is used on screen, without scripts, on paper and for local speech.
+// Finding and checking a home nurse in Dhaka. The same copy is used on screen, without scripts, on paper and for local speech.
 // Listings come from /providers.js, which the build limits to publishable entries.
-const helpName='Find nurses|নার্স খুঁজুন'
-const helpSubtitle='How to find a home nurse and what to check first|বাড়ির জন্য নার্স কীভাবে খুঁজবেন ও আগে কী যাচাই করবেন'
-const helpIntro='This page covers Dhaka city only. Call first to confirm services, hours and fees. A listing is not a recommendation.|এই পাতায় শুধু ঢাকা শহরের তথ্য আছে। আগে ফোন করে সেবা, সময় ও খরচ জেনে নিন। তালিকায় থাকা মানে সুপারিশ নয়।'
+const helpName='Finding and Checking a Home Nurse|বাড়ির জন্য নার্স খোঁজা ও যাচাই'
+const helpSubtitle='What to ask, check and agree before care starts|সেবা শুরুর আগে কী জিজ্ঞেস করবেন, যাচাই করবেন ও ঠিক করবেন'
+const helpIntro='This page covers Dhaka city only. It helps your family make its own choice. Carry You does not recommend any nurse, caregiver or agency.|এই পাতায় শুধু ঢাকা শহরের তথ্য আছে। এটি আপনার পরিবারকে নিজের সিদ্ধান্ত নিতে সাহায্য করবে। Carry You কোনো নার্স, কেয়ারগিভার বা প্রতিষ্ঠানের সুপারিশ করে না।'
 const helpNotUrgent='These services are not for emergencies. In immediate danger or sudden illness, call 999.|এই সেবাগুলো জরুরি অবস্থার জন্য নয়। তাৎক্ষণিক বিপদে বা হঠাৎ অসুস্থ হলে ৯৯৯ নম্বরে কল করুন।'
 const helpLater='Get urgent care first. Use this page afterwards, for follow-up care.|আগে জরুরি চিকিৎসা নিন। এই পাতা পরের চিকিৎসা ও যত্নের জন্য।'
-const findTitle='How to find a nurse|কীভাবে নার্স খুঁজবেন',checkTitle='Before anyone enters your home|কাউকে বাড়িতে আনার আগে'
+const findTitle='Where to look|কোথায় খুঁজবেন',checkTitle='Checklist before and after you hire|নিয়োগের আগে ও পরের তালিকা'
 const findList=['Ask your doctor or hospital whether they can refer you to a home-nursing service.|আপনার ডাক্তার বা হাসপাতালকে জিজ্ঞেস করুন, তাঁরা বাড়িতে নার্সিং সেবার জন্য কোথাও রেফার করতে পারেন কি না।','Contact a home-care provider and ask for a registered nurse if clinical care is needed.|বাড়িতে সেবা দেয় এমন প্রতিষ্ঠানে যোগাযোগ করুন। চিকিৎসা-সেবা দরকার হলে নিবন্ধিত নার্স চান।','Use the checklist below before you agree to anything.|কোনো কিছুতে রাজি হওয়ার আগে নিচের তালিকা মিলিয়ে নিন।']
-const findEmpty='We have no phone-confirmed providers to list yet.|ফোনে নিশ্চিত করা কোনো সেবাদাতা এখনও তালিকায় নেই।'
+const findEmpty='Carry You does not list nurses or home-care agencies.|Carry You নার্স বা বাড়িতে সেবা দেয় এমন প্রতিষ্ঠানের তালিকা দেয় না।'
 const whoTitle='Caregiver or nurse?|কেয়ারগিভার নাকি নার্স?'
 const whoList=[['Trained caregiver|প্রশিক্ষিত কেয়ারগিভার','Washing, meals, company, routine and supervision.|গোসল, খাবার, সঙ্গ দেওয়া, দৈনন্দিন রুটিন ও দেখাশোনা।'],['Registered nurse|নিবন্ধিত নার্স','Injections, wound care, catheters, feeding tubes and other clinical care.|ইনজেকশন, ক্ষতের যত্ন, ক্যাথেটার, খাওয়ানোর নল ও অন্যান্য চিকিৎসা-সেবা।']]
 const whoNotes=['Not every home caregiver is a nurse. Ask who will come and what they are qualified to do.|বাড়িতে সেবা দেন এমন সবাই নার্স নন। কে আসবেন এবং কোন কাজের যোগ্যতা তাঁর আছে জিজ্ঞেস করুন।','A doctor or nurse should help decide what clinical care is needed.|কী ধরনের চিকিৎসা-সেবা দরকার তা ঠিক করতে ডাক্তার বা নার্সের সাহায্য নিন।','If you want a case worker, ask the provider whether they have a “care coordinator or nursing supervisor”. Not every provider has one.|কেস ওয়ার্কার চাইলে সেবাদাতাকে জিজ্ঞেস করুন তাঁদের “কেয়ার কো-অর্ডিনেটর বা নার্সিং সুপারভাইজার” আছেন কি না। সব প্রতিষ্ঠানে নাও থাকতে পারেন।']
 const nurseURL='https://bncdb.bnmc.gov.bd/verify/',nurseLink='Verify a nurse’s registration with BNMC|বিএনএমসিতে নার্সের নিবন্ধন যাচাই করুন'
 const nurseNote='You can use the official Bangladesh Nursing and Midwifery Council verification service to check a nurse’s registration details.|নার্সের নিবন্ধনের তথ্য যাচাই করতে বাংলাদেশ নার্সিং ও মিডওয়াইফারি কাউন্সিলের অফিসিয়াল যাচাই সেবা ব্যবহার করতে পারেন।'
 const checkGroups=[
+ ['Questions to ask before hiring|নিয়োগের আগে যা জিজ্ঞেস করবেন',[
+  'Will a caregiver or a registered nurse come? Which tasks can they do, and which can they not do?|কেয়ারগিভার আসবেন নাকি নিবন্ধিত নার্স? কোন কাজ করতে পারবেন, কোনটি পারবেন না?',
+  'Will the same person come each time? Who comes if they are ill?|প্রতিবার কি একই ব্যক্তি আসবেন? তিনি অসুস্থ হলে কে আসবেন?',
+  'What are the hours, the fee and any extra charges?|কাজের সময়, ফি ও বাড়তি খরচ কত?',
+  'Who supervises them, and whom do we call about a problem?|তাঁদের কাজ কে তদারক করেন, আর সমস্যা হলে কাকে ফোন করব?']],
  ['Before the first visit|প্রথম দিনের আগে',[
   'Get the person’s full name, photo ID and role.|তাঁর পুরো নাম, ছবিসহ পরিচয়পত্র ও দায়িত্ব জেনে নিন।',
   'For a nurse, get the registration number and check it with the nursing council. The search needs the number and course name. Match the result to their photo ID.|নার্স হলে নিবন্ধন নম্বর নিয়ে নার্সিং কাউন্সিলে যাচাই করুন। খুঁজতে নম্বর ও কোর্সের নাম লাগবে। ফলাফল তাঁর ছবিসহ পরিচয়পত্রের সঙ্গে মিলিয়ে দেখুন।',
@@ -21,6 +26,7 @@ const checkGroups=[
   'Ask what police or background checks were done, and ask to see proof.|পুলিশি বা অতীত রেকর্ডের কী যাচাই হয়েছে জিজ্ঞেস করুন ও প্রমাণ দেখতে চান।',
   'Call two recent family references.|সম্প্রতি সেবা নিয়েছেন এমন দুটি পরিবারকে ফোন করে মতামত নিন।',
   'Get the duties, hours, total price, replacement policy, complaints contact and emergency plan in writing.|কাজের তালিকা, সময়, মোট খরচ, বদলি লোকের নিয়ম, অভিযোগ জানানোর ঠিকানা ও জরুরি পরিকল্পনা লিখিত নিন।',
+  'Agree a trial period, and how either side can end the arrangement.|পরীক্ষামূলক সময় কত দিন এবং যেকোনো পক্ষ কীভাবে ব্যবস্থাটি শেষ করতে পারবে ঠিক করে নিন।',
   'Involve the person receiving care and ask what they are comfortable with.|যিনি সেবা নেবেন তাঁকে সঙ্গে রাখুন এবং কীসে তিনি স্বস্তি পান জিজ্ঞেস করুন।']],
  ['On the first day|প্রথম দিনে',[
   'Check that the person who arrives matches the name and photo ID.|যিনি এসেছেন তাঁর নাম ও ছবিসহ পরিচয়পত্র মিলিয়ে দেখুন।',
@@ -29,6 +35,7 @@ const checkGroups=[
   'Share the care routine, allergies, emergency contacts and a doctor-approved medicine list.|যত্নের রুটিন, অ্যালার্জি, জরুরি যোগাযোগ ও ডাক্তারের অনুমোদিত ওষুধের তালিকা দিন।',
   'Agree who may give medicines and how each dose is written down.|কে ওষুধ দিতে পারবেন এবং প্রতিটি ডোজ কীভাবে লিখে রাখা হবে ঠিক করুন।']],
  ['Keep checking|নিয়মিত খেয়াল রাখুন',[
+  'After the first week, and then regularly, check that the agreed tasks are done. Change or end the arrangement if it is not working.|প্রথম সপ্তাহের পরে এবং তারপর নিয়মিত দেখুন ঠিক করা কাজগুলো হচ্ছে কি না। ব্যবস্থাটি কাজে না এলে বদলান বা শেষ করুন।',
   'Visit or call at different times, and ask the person how they feel.|বিভিন্ন সময়ে দেখতে যান বা ফোন করুন, আর তিনি কেমন বোধ করছেন জিজ্ঞেস করুন।',
   'Act on unexplained injuries, fear, missing money or medicines, or a carer who blocks private conversations. Make sure the person is safe, stop the visits and contact the provider. In immediate danger, call 999.|কারণ জানা নেই এমন আঘাত, ভয়, টাকা বা ওষুধ হারানো, কিংবা একান্তে কথা বলতে বাধা দিলে ব্যবস্থা নিন। তাঁর নিরাপত্তা নিশ্চিত করুন, সেবা বন্ধ করুন ও সেবাদাতাকে জানান। তাৎক্ষণিক বিপদে ৯৯৯ নম্বরে কল করুন।']]
 ]
@@ -59,12 +66,12 @@ function helpBody(tx,o){
  const h2=(s,id)=>'<h2'+(id?' id="'+id+'" tabindex="-1"':'')+'>'+tx(s)+'</h2>',h3=s=>'<h3>'+tx(s)+'</h3>',para=s=>'<p>'+tx(s)+'</p>',ul=list=>'<ul>'+list.map(s=>'<li>'+s+'</li>').join('')+'</ul>'
  const jump=(id,s)=>'<a href="'+o.path+'#'+id+'" data-jump="'+id+'">'+tx(s)+'</a>'
  const tick=s=>o.paper?'□ '+tx(s):'<label><input type="checkbox" autocomplete="off"><span>'+tx(s)+'</span></label>'
+ const who='<section>'+h2(whoTitle)+ul(whoList.map(([a,b])=>'<strong>'+tx(a)+'</strong>: '+tx(b)))+whoNotes.map(para).join('')+'</section>'
  return para(helpIntro)+'<div class="notice"><p>'+tx(helpNotUrgent)+'</p>'+(o.paper?'':'<a class="call" href="tel:999">'+tx('Call 999|৯৯৯ নম্বরে কল করুন')+'</a>')+'</div>'+
- (o.paper?'':'<nav class="jumps" aria-label="'+tx('On this page|এই পাতায়')+'">'+jump('find',findTitle)+jump('checklist',checkTitle)+'</nav>')+
+ (o.paper?'':'<nav class="jumps" aria-label="'+tx('On this page|এই পাতায়')+'">'+jump('find',findTitle)+jump('checklist',checkTitle)+'</nav>')+who+
  '<section>'+h2(findTitle,'find')+ul(findList.map(tx))+(o.list.length?o.list.map(e=>listing(tx,e,o.today)).join(''):para(findEmpty))+'</section>'+
- '<section>'+h2(whoTitle)+ul(whoList.map(([a,b])=>'<strong>'+tx(a)+'</strong>: '+tx(b)))+whoNotes.map(para).join('')+'</section>'+
  '<section class="homeCheck">'+h2(checkTitle,'checklist')+(o.paper?'':para(ticksNote))+
- checkGroups.map(([name,list],g)=>h3(name)+'<ul class="ticks">'+list.map((s,i)=>'<li>'+tick(s)+(g===0&&i===1?para(nurseNote)+'<p>'+outside(tx,nurseURL,nurseLink)+'</p>':'')+'</li>').join('')+'</ul>').join('')+(o.print||'')+'</section>'+
+ checkGroups.map(([name,list],g)=>h3(name)+'<ul class="ticks">'+list.map((s,i)=>'<li>'+tick(s)+(g===1&&i===1?para(nurseNote)+'<p>'+outside(tx,nurseURL,nurseLink)+'</p>':'')+'</li>').join('')+'</ul>').join('')+(o.print||'')+'</section>'+
  (o.care?'<section>'+o.care+'</section>':'')
 }
 let helpReturn='home'
@@ -83,7 +90,7 @@ function helpSpeech(){
  const today=dhakaToday()
  const listed=helpList().flatMap(e=>[e.name,e.address||e.area,e.description,e.phone&&spokenDigits(e.phone),e.phoneConfirmed&&confirmedLine(e.phoneConfirmed),e.phoneConfirmed&&today>=staleFrom(e.phoneConfirmed)&&helpStale]).filter(Boolean)
  return sentences([...(action()==='prompt'?[promptHelp,spokenEmergency,urgentWhere,nearest,helpLater]:cautious()?[cautionText(),spokenEmergency]:[]),helpName,helpIntro,aloud(helpNotUrgent),
-  findTitle,...findList,...(listed.length?listed:[findEmpty]),whoTitle,...whoList.flat(),...whoNotes,
+  whoTitle,...whoList.flat(),...whoNotes,findTitle,...findList,...(listed.length?listed:[findEmpty]),
   checkTitle,...checkGroups.flatMap(([name,list])=>[name,...list.map(aloud)])])
 }
 if(typeof module!=='undefined')module.exports={helpBody,helpLife,staleFrom,staleNote,dhakaToday}

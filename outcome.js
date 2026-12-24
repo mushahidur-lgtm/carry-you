@@ -91,16 +91,21 @@ function outcomes(){
  s+=title('What you noticed|আপনার পর্যবেক্ষণ')
  if(prompt)s+=next+p(reason)
  if(answers.danger===3||cautious())s+=cautionBox()
+ s+=skippedNote()
  s+='<p class="lead">'+resultLead(rows)+'</p>'
  if(route==='visit'||route==='learn'&&!cautious())s+='<section class="next"><h2>'+t('Your next step|পরবর্তী পদক্ষেপ')+'</h2>'+next+'</section>'
  if(page==='preview')s+=btn('Return to questions|প্রশ্নে ফিরুন','questions','primary')
+ s+='<h2>'+t('What you told us|আপনি যা জানিয়েছেন')+'</h2><ul>'+sections().intro.map(k=>'<li>'+fieldName(k)+' · <b>'+(esc(value(k))||t(unreported))+'</b></li>').join('')+'</ul>'
+ if(unanswered())s+=btn('Tell us more (optional)|আরও জানান (ঐচ্ছিক)','more','link')
  s+=btn('Edit answers & prepare PDF|উত্তর বদলান ও পিডিএফ তৈরি করুন','notes','link')
+ if(core.some(has)){
  s+='<h2>'+t('Everyday changes|দৈনন্দিন পরিবর্তন')+'</h2><small>'+t('Open an area to see your answers. These observations cannot diagnose dementia.|উত্তর দেখতে একটি বিষয় খুলুন। এই পর্যবেক্ষণ দিয়ে ডিমেনশিয়া নির্ণয় করা যায় না।')+'</small>'
- if(value('priority'))s+=p(t('Timing and support refer to your chosen topic · |সময় ও সহায়তা আপনার বাছাই করা বিষয়ের জন্য · ')+value('priority'))
+ if(value('priority'))s+=p(t('When and how often refer to your chosen topic · |কবে ও কত ঘন ঘন, তা আপনার বাছাই করা বিষয়ের জন্য · ')+value('priority'))
  s+='<div class=areas>'+[...rows,trendRow()].map(areaView).join('')+'</div>'
+ }
  s+='<h2>'+t('Everyday support|দৈনন্দিন সহায়তা')+'</h2>'+functionalImpact()
  s+='<h2>'+t('Why discuss this?|কেন আলোচনা করবেন?')+'</h2>'+p('Changes from a familiar routine can have several causes, including sleep difficulties, mood or medicines. A doctor can look for treatable causes. If changes continue or worsen after a visit, arrange follow-up.|পরিচিত কাজে পরিবর্তনের পেছনে ঘুমের সমস্যা, মন বা ওষুধসহ বিভিন্ন কারণ থাকতে পারে। চিকিৎসক চিকিৎসাযোগ্য কারণ খুঁজতে পারেন। দেখা করার পরও পরিবর্তন থাকলে বা বাড়লে আবার যোগাযোগ করুন।')
- s+='<h2>'+t('Questions for your doctor|চিকিৎসককে যা জিজ্ঞেস করতে পারেন')+'</h2>'+discussion()
- s+=btn('Prepare consultation PDF|সাক্ষাতের পিডিএফ তৈরি করুন','notes','primary')+'<aside class="safety">'+icon('urgent')+'<strong>'+t('When to get immediate help|কখন জরুরি সাহায্য নেবেন')+'</strong>'+alertText()+'</aside>'
+ s+='<h2>'+t('Questions for your doctor|ডাক্তারকে যা জিজ্ঞেস করতে পারেন')+'</h2>'+discussion()
+ s+='<h2>'+t(remindersTitle)+'</h2><ul>'+reminders.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>'+row(btn('Prepare for a doctor visit|ডাক্তার দেখানোর প্রস্তুতি নিন','care','primary'),btn('Prepare consultation PDF|সাক্ষাতের পিডিএফ তৈরি করুন','notes'))+'<aside class="safety">'+icon('urgent')+'<strong>'+t('When to get immediate help|কখন জরুরি সাহায্য নেবেন')+'</strong>'+alertText()+'</aside>'
  return s
 }

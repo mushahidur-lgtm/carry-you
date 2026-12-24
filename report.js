@@ -15,7 +15,7 @@ function reportControls(){
  const mode=reportLanguage||(bn?'bn':'en')
  let s='<section class="pdfbox"><h2>'+t('Consultation report|সাক্ষাতের রিপোর্ট')+'</h2>'
  s+='<label>'+t('PDF language|পিডিএফের ভাষা')+'<select id="format" autocomplete="off">'+[['en','English'],['bn','বাংলা'],['both','English + বাংলা']].map(([id,label])=>'<option value="'+id+'" '+(id===mode?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'
- for(const [id,name] of [['date','Assessment date|মূল্যায়নের তারিখ'],['respondent','Respondent type|উত্তরদাতার ধরন'],['suggest','Suggested doctor questions|চিকিৎসকের জন্য প্রস্তাবিত প্রশ্ন']]){
+ for(const [id,name] of [['date','Assessment date|মূল্যায়নের তারিখ'],['respondent','Respondent type|উত্তরদাতার ধরন'],['suggest','Suggested doctor questions|ডাক্তারের জন্য প্রস্তাবিত প্রশ্ন']]){
   s+='<label><input type="checkbox" data-id="'+id+'" '+(hidden[id]?'':'checked')+'> '+t(name)+'</label>'
  }
  return s+p('Created on this device. Typed notes stay in their original language. Review the selections below before sharing.|এই ডিভাইসেই তৈরি হবে। লেখা নোট মূল ভাষায় থাকবে। শেয়ার করার আগে নিচের তথ্য যাচাই করুন।')+btn('Preview PDF|পিডিএফ দেখে নিন','report','primary')+'</section>'
@@ -53,7 +53,7 @@ function reportData(){
   if(live.includes('impact')&&[1,2,3].includes(answers.impact))questions.push(pair('Which activities need support?|কোন কাজে সাহায্য প্রয়োজন?'))
   questions.push(pair('What could explain these concerns and what checks would help?|সম্ভাব্য কারণ কী এবং কী পরীক্ষা দরকার?'),pair('When should we follow up?|আবার কবে দেখা করব?'))
  }
- group('Questions for the doctor|চিকিৎসকের জন্য প্রশ্ন',questions)
+ group('Questions for the doctor|ডাক্তারের জন্য প্রশ্ন',questions)
  group('Clinical observations|চিকিৎসকের পর্যবেক্ষণ',[],3)
  group('Follow-up instructions|পরবর্তী নির্দেশনা',[],3)
  return {title:pair('Consultation report|সাক্ষাতের রিপোর্ট'),meta,groups,
@@ -66,7 +66,7 @@ function reportView(){
  const paragraphs=lines=>lines.map(x=>'<p>'+esc(x)+'</p>').join('')
  const download=btn('Download PDF|পিডিএফ ডাউনলোড করুন','download','primary')
  return btn('Change language or information|ভাষা বা তথ্য বদলান','notes','link')+title('Report preview|রিপোর্টের পূর্বরূপ')+(action()==='prompt'?guidance():cautious()?cautionBox():'')+
- p('Check the content below. A saved copy remains after you clear this tab. Related answers can reveal details you left out.|নিচের তথ্য যাচাই করুন। এই ট্যাব মুছলেও সংরক্ষিত কপি থাকবে। অন্য উত্তর থেকে বাদ দেওয়া তথ্য বোঝা যেতে পারে।')+
+ p('Check the content below. A downloaded or printed copy remains after you clear this tab. Related answers can reveal details you left out.|নিচের তথ্য যাচাই করুন। এই ট্যাব মুছলেও ডাউনলোড বা ছাপানো কপি থাকবে। অন্য উত্তর থেকে বাদ দেওয়া তথ্য বোঝা যেতে পারে।')+
  download+'<div id="reportStatus" role="status"></div><article class="sheet">'+printBrand()+'<h2>'+esc(r.title)+'</h2>'+paragraphs([...r.meta,r.note])+r.groups.map(g=>'<h3>'+esc(g.label)+'</h3>'+paragraphs(g.lines)+'<hr>'.repeat(g.space)).join('')+'</article>'+download
 }
 

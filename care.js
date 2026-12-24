@@ -24,7 +24,7 @@ const checkedLine=['Last checked: ','সর্বশেষ যাচাই: '].m
 const overdue='These details are due for another check. Please confirm the number, opening hours and fees before you rely on them.|এই তথ্য আবার যাচাই করার সময় হয়েছে। নির্ভর করার আগে নম্বর, সময় ও খরচ নিশ্চিত করে নিন।'
 const urgentOverdue='These details are due for another check. If they do not work, go to the nearest medical facility or call 999.|এই তথ্য আবার যাচাই করার সময় হয়েছে। এতে কাজ না হলে কাছের চিকিৎসাকেন্দ্রে যান বা ৯৯৯ নম্বরে কল করুন।'
 function resources(tx,fresh,urgentCare=false){
- return '<section class="services"><h2>'+tx('Bangladesh|বাংলাদেশ')+'</h2>'+
+ return '<section class="services"><h2>'+tx('Bangladesh · nationwide|বাংলাদেশ · সারা দেশে')+'</h2>'+
  (urgentCare?'<p><strong>'+tx(notEmergency)+'</strong></p>':'')+'<p class="checked">'+tx(checkedLine)+'</p>'+(fresh?'':'<p class="notice">'+tx(urgentCare?urgentOverdue:overdue)+'</p>')+
  '<h3>'+tx('Shastho Batayon|স্বাস্থ্য বাতায়ন')+'</h3><p>'+tx(advice)+'</p><a class="call" href="tel:16263">'+tx('Call 16263|১৬২৬৩-এ কল করুন')+'</a><h3>'+tx('Find a facility|চিকিৎসাকেন্দ্র খুঁজুন')+'</h3><p>'+tx(urgentCare?urgentRegistry:registry)+'</p><a href="https://hris.mohfw.gov.bd/public/facility-registry" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+tx('DGHS directory · external site ↗|স্বাস্থ্য অধিদপ্তরের তালিকা · অন্য সাইট ↗')+'</a>'+
  (urgentCare?'':'<p>'+tx(alternate)+'</p>')+'</section>'
@@ -90,7 +90,7 @@ function carePage(){
  const printing=btn(urgentCare?'Print call script and checklist|কথোপকথন ও তালিকা ছাপান':'Print appointment checklist|সাক্ষাতের তালিকা ছাপান','carePrint','primary')+p('The printed boxes are blank.|ছাপানো ঘরগুলো ফাঁকা থাকবে।')
  return btn(careReturn==='home'?'Home|শুরু':'Go back|ফিরে যান','careBack','link')+title(careName)+lead+listenButton()+
  (urgentCare?contacts+handout(t)+printing+p(helpLater)+guide(''):guide(printing)+'<h2 id="guide-contacts" tabindex="-1">'+t(contactsTitle)+'</h2>'+contacts)+
- p('Printing is optional. Refreshing clears your draft unless you saved it on this device. The directory opens in another tab without your notes.|ছাপানো ঐচ্ছিক। এই ডিভাইসে সেভ না করলে রিফ্রেশে খসড়া মুছে যায়। তালিকা নতুন ট্যাবে খুলবে, আপনার নোট যাবে না।')+
+ p('Printing is optional. Refreshing clears your answers. The directory opens in another tab without your notes.|ছাপানো ঐচ্ছিক। রিফ্রেশ করলে উত্তর মুছে যায়। তালিকা নতুন ট্যাবে খুলবে, আপনার নোট যাবে না।')+
  '<div class="careLink">'+btn(helpName,'nurses')+'<span>'+t(helpSubtitle)+'</span></div>'+guideActions()
 }
 function carePrintout(){
