@@ -218,14 +218,21 @@ function notesPaper(blank){
 }
 function printNotes(blank){notesPaper(blank);window.print()}
 // Ctrl+P: use the page's own sheet, so notes left unticked stay off paper. Other pages print as shown (style.css).
+let printOpened=null
 window.onbeforeprint=()=>{
  if(emergency||$('#paper').innerHTML)return
+ // The emergency advice must reach the paper. It closes again afterwards if it was closed.
+ if(page==='home'&&(printOpened=$('main .safety:not([open])')))printOpened.open=true
  if(page==='notes')notesPaper()
  else if(page==='care')$('#paper').innerHTML=carePrintout()
  else if(page==='nurses')$('#paper').innerHTML=helpPrintout()
  else if(articles[page]?.sheet)$('#paper').innerHTML=articlePrintout()
 }
-window.onafterprint=()=>$('#paper').replaceChildren()
+window.onafterprint=()=>{
+ $('#paper').replaceChildren()
+ if(printOpened)printOpened.open=false
+ printOpened=null
+}
 // The follow-up screen still owed for a safety answer, if any.
 function pendingCheck(){
  return answers.danger===3&&!dangerSettled?'unsure':answers.onset===1&&!suddenChecked?'recheck':''
