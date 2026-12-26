@@ -3,7 +3,9 @@ const brand='carry you',tagline='Because no one should have to do this alone.'
 const wordmark=()=>'<span class="wordmark" lang="en"><img src="carry-you.png" width="2172" height="724" alt="'+brand+'"></span>'
 const printBrand=()=>'<div lang="en" class="printBrand">'+wordmark()+'<i>'+tagline+'</i></div>'
 function masthead(){
- const logo=emergency?'<strong class="logo">'+wordmark()+'</strong>':btn(wordmark(),'home','logo')
+ // Decorative: the wordmark beside it already names the site.
+ const name='<img class="mascot" src="mascot.png" width="199" height="192" alt="">'+wordmark()
+ const logo=emergency?'<strong class="logo">'+name+'</strong>':btn(name,'home','logo')
  if(page==='home')return logo
  return '<div class="identity" lang="en">'+logo+'<i>'+tagline+'</i></div>'
 }

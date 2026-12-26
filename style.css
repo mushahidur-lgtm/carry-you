@@ -150,8 +150,8 @@ button{overflow-wrap:anywhere}
 /* The home wordmark shares the navigation row whenever space permits. */
 header:has(> .logo){display:flex;flex-wrap:wrap}
 header>.logo{white-space:nowrap}
-@media(min-width:921px){
- header:has(> .logo) .prefs{order:0;width:auto}
+@media(min-width:981px){
+ html:not(.easy) header:has(> .logo) .prefs{order:0;width:auto}
 }
 
 .wordmark{display:block;position:relative;width:168px;aspect-ratio:1944/336;overflow:hidden;flex:none}
@@ -162,6 +162,12 @@ header>.logo{white-space:nowrap}
 @media screen and (max-width:760px){header .wordmark{width:132px}}
 @media screen and (max-width:400px){header .wordmark{width:114px}}
 @media screen and (max-width:370px){header .wordmark{width:136px}}
+header .logo{display:flex;align-items:center;gap:8px;padding-block:0;vertical-align:top}
+.mascot{height:52px;width:auto;flex:none}
+@media(max-width:760px){.mascot{height:40px}}
+@media(max-width:400px){.mascot{height:34px}}
+/* Tighter here so Urgent help stays beside the logo on most phones. */
+@media(min-width:371px) and (max-width:480px){.mascot{height:30px}header .logo{gap:4px;padding-right:0;margin-left:-8px}}
 @media print{.printBrand .wordmark{width:44mm}}
 .example{border-left:4px solid var(--accent);padding:18px 22px;background:#fff1f3;margin:24px 0;border-radius:0 16px 16px 0}
 .pilot{flex-basis:100%;text-align:left;max-width:100%}
