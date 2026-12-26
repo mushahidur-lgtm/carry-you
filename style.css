@@ -168,6 +168,8 @@ header .logo{display:flex;align-items:center;gap:8px;padding-block:0;vertical-al
 @media(max-width:400px){.mascot{height:34px}}
 /* Tighter here so Urgent help stays beside the logo on most phones. */
 @media(min-width:371px) and (max-width:480px){.mascot{height:30px}header .logo{gap:4px;padding-right:0;margin-left:-8px}}
+/* High contrast draws the logo's border as a shadow here, so it takes no width from Urgent help. */
+@media screen and (min-width:371px) and (max-width:480px){.contrast .mascot{height:28px}.contrast header button.logo{gap:2px;padding:0 2px;border:0;box-shadow:0 0 0 2px #000;margin:0 -1px 0 -12px}}
 @media print{.printBrand .wordmark{width:44mm}}
 .example{border-left:4px solid var(--accent);padding:18px 22px;background:#fff1f3;margin:24px 0;border-radius:0 16px 16px 0}
 .pilot{flex-basis:100%;text-align:left;max-width:100%}
